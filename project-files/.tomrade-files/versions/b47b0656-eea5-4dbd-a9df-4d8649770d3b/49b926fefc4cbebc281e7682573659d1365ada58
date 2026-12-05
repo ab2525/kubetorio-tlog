@@ -1,0 +1,183 @@
+# Auto run, 2026-12-04
+
+0 to review · 8 merged · 0 need you · 0 failed · 0 not started · 44 min · $0.89 spent, as far as reported
+
+## What it cost
+
+Agents in terminal panes, and some engines, report no cost; these are the runs that did.
+
+**By agent**
+
+- Claude Code: $0.89 over 2 runs
+
+**By ticket**
+
+- KUB-23 Spike S1: measure RCON command size and throughput: $0.47 over 1 runs
+- KUB-32 Spike S10: test helpers.send_udp stability on headless: $0.42 over 1 runs
+- No in-app runs recorded for KUB-25, KUB-26, KUB-29, KUB-27, KUB-30, KUB-136
+
+## Ticket by ticket
+
+### KUB-29 Spike S7: check RCON handling while the server is auto-paused
+Pull request: https://github.com/ab2525/kubetorio/pull/5
+
+Worth a look: as usual
+
+**Acceptance**
+
+- ✓ Determine whether the headless server processes RCON commands and applies their Lua effects while auto-paused with no players.: test/spikes/s7-auto-pause.sh probes auto_pause=true with zero players (status/mutate/kt-hello commands, 20-command burst, explicit tick_paused phase, save/restart persistence, auto_pause=false control); docs/spikes/S7-auto-pause.md and the KUB-29 DECISIONS.md entry record the finding that RCON executes, runs one tick/on_tick per command, applies and persists Lua mutations, and that explicit game.tick_paused=true also applies effects while freezing tick/on_tick.
+- ✓ Decide whether the world goes stale when empty.: docs/spikes/S7-auto-pause.md 'Decision' section and the DECISIONS.md KUB-29 entry state the world does not go stale because /kt-apply, /kt-poll and /kt-hello run while auto-paused and their effects persist, so normal reconciliation/rendering is kept while empty.
+- ✓ Decide what M6 idle behavior should be (e.g. skip rendering with no players, resync on first join).: DECISIONS.md 'M6 idle behavior' bullet and the spike doc: keep normal reconciliation/rendering while empty (no skip-rendering needed for correctness), run a mark-and-sweep resync (resync.begin/resync.end) on first player.join after an empty period as a safety net, use the bridge wall clock rather than game.tick for real-time TTLs/timeouts, and make first-join resync required if rendering is later skipped while empty.
+- ✓ Output: throwaway script.: test/spikes/s7-auto-pause.sh (437 lines) is a self-cleaning probe that creates a temp mod, save, Go RCON runner and loopback headless server, then removes them via trap.
+- ✓ Output: docs/spikes/S7-auto-pause.md.: docs/spikes/S7-auto-pause.md added (133 lines) with question, answer, API note, probe description, results tables, decision and limits.
+- ✓ Output: DECISIONS.md entry with the auto_pause setting.: docs/DECISIONS.md adds a '2026-12-02 — KUB-29: spike S7 auto-pause' entry recording auto_pause=true with auto_pause_when_players_connect=false and only_admins_can_pause_the_game=true; deploy/compose/server-settings.json is updated to match.
+
+**Beyond what the ticket asked**
+
+- deploy/compose/server-settings.json was flipped from auto_pause=false to auto_pause=true (with its comment rewritten). The ticket's stated output was a DECISIONS.md entry recording the auto_pause setting, so changing the live deploy config applies the decision to the running server beyond the documented output.
+- The earlier S3 paragraph in docs/DECISIONS.md was rewritten to reference KUB-29; this is related housekeeping for the decision record, but it is an edit to another entry rather than a new S7 entry.
+
+**Not shown to work**
+
+- The probe's PASS result and the numeric measurements in the spike doc (tick counts, latency min/avg/max, 24 chests surviving restart) are not backed by any captured run log in the diff; only the agent's final message says the probe was re-run with PASS.
+- The DECISIONS.md claim that the headless CI job boots with auto_pause=true and therefore exercises RCON-while-auto-paused on every change is not shown by any CI configuration in the diff.
+- No graphical client was ever connected, so first-join behavior, replication to a joining client, and the player.join resync path were not exercised; the M6 first-join resync is a recorded decision, not implemented or tested code.
+- The agent's statement that tests and lint were re-run after the merge has no supporting output in the material provided.
+
+```
+deploy/compose/server-settings.json |   4 +-
+ docs/DECISIONS.md                   |  30 ++-
+ docs/spikes/S7-auto-pause.md        | 133 +++++++++++
+ test/spikes/s7-auto-pause.sh        | 437 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 599 insertions(+), 5 deletions(-)
+```
+
+### KUB-30 Spike S8: verify mined-entity events and same-tick replacement
+Pull request: https://github.com/ab2525/kubetorio/pull/9
+
+Worth a look: lightly
+
+**Acceptance**
+
+- ✓ Confirm that on_player_mined_entity fires for a kt-* prototype with no mining result.: test/spikes/s8-mining.sh defines kt-probe-noresult with minable = {mining_time = 0.5}; its noresult_mine test asserts that player.mine_entity succeeds and raises one on_player_mined_entity with an empty buffer, no on_player_mined_item, and no item added to the player or ground. docs/spikes/S8-mining.md records the corresponding passing result.
+- ✓ Confirm that on_entity_died fires for the no-result prototype.: The noresult_die_replace_create and noresult_die_replace tests call entity.die() on kt-probe-noresult and assert that on_entity_died fires once with empty loot; the latter also checks that no player-mined event fires. The results are recorded in docs/spikes/S8-mining.md.
+- ✓ Confirm that on_marked_for_deconstruction fires for the no-result prototype.: The noresult_mark_only test asserts that order_deconstruction succeeds, marks the entity, and raises on_marked_for_deconstruction. Additional mark-replacement tests exercise the same event, and the spike document records the result.
+- ✓ Confirm that the entity can be replaced by a terminating placeholder in the same tick.: The script tests direct placeholder creation in on_player_mined_entity and on_entity_died, and destroy-then-create replacement in on_marked_for_deconstruction. It checks placeholder existence, original-entity validity, and game.tick; docs/spikes/S8-mining.md summarizes all three same-tick paths and notes that direct creation in the mark handler merely coexists with the still-marked original.
+- ✓ Verify the event names against the 2.0 API.: docs/spikes/S8-mining.md has a 2.0.77 API names-and-semantics section linking the official events, LuaPlayer, LuaEntity, and MinableProperties documentation. It covers all three requested events plus on_player_mined_item and script_raised_destroy.
+- ✓ Drive the probe headlessly where possible.: test/spikes/s8-mining.sh starts a headless server and runs the server-side suite over RCON. Because 2.0.77 headless has no LuaPlayer and player.mine_entity requires a character, it attaches a loopback client with --mp-connect; this limitation and the absence of --test-scenario are documented.
+- ✓ Produce the requested throwaway script.: The diff adds executable test/spikes/s8-mining.sh, an 811-line temporary-mod probe with setup, cleanup, server/client orchestration, RCON execution, and assertions.
+- ✓ Produce docs/spikes/S8-mining.md.: The diff adds the 133-line docs/spikes/S8-mining.md containing the question, answer, API verification, probe method, result matrices, same-tick findings, and consequences.
+- ✓ Add DECISIONS.md entries.: The diff adds a dated KUB-30 section to docs/DECISIONS.md covering no-result minable properties, event names and payloads, same-tick placeholder behavior, and the headless driver.
+
+**Not shown to work**
+
+- The documented 81/81 passing run is not accompanied by raw RCON output, a log, or a CI result in the supplied material.
+- A fully headless or script-created-character mining path was not exercised; the probe requires a loopback client for player-driven mining.
+- Production kt-* prototypes are not loaded; the probe uses temporary kt-probe-* clones of assembling-machine-2.
+- The documentation explicitly leaves several nonessential matrix cells untested, including death and deconstruction coverage for the empty-results and result-control clones.
+
+```
+docs/DECISIONS.md        |  38 +++
+ docs/spikes/S8-mining.md | 133 ++++++++
+ test/spikes/s8-mining.sh | 811 +++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 982 insertions(+)
+```
+
+### KUB-27 Spike S5: prove surfaces, teleport and chunk charting cost
+Pull request: https://github.com/ab2525/kubetorio/pull/10
+
+Worth a look: lightly
+
+**Acceptance**
+
+- ✓ Create two surfaces with lab tiles and always-day, verifying surface.generate_with_lab_tiles and surface.always_day.: control.lua make_lab_surface() creates kt:s5-alpha and kt:s5-beta with both properties set; result.checks.surfaces validates the properties, zero darkness and lab-dark-1 tiles. docs/spikes/S5-surfaces.md section 1 records the results.
+- ✓ Teleport a player between the two surfaces.: control.lua run_probe() calls player.teleport() to ALPHA and then BETA, recording the return value, surface, position and controller for each. docs/spikes/S5-surfaces.md section 2 documents both teleports.
+- ✓ Confirm that the client map view switches after teleporting.: The probe takes by_player screenshots after each teleport using game.take_screenshot(). docs/spikes/S5-surfaces.md section 2 reports the different surface centre-patch images and corresponding player.surface changes as confirmation that the rendered view followed the teleport.
+- ✓ Confirm the chunk generation and charting rule using request_to_generate_chunks, force_generate_chunk_requests and force.chart.: control.lua queues generation requests, calls force_generate_chunk_requests(), invokes force.chart() and tracks completion through on_chunk_charted. docs/spikes/S5-surfaces.md sections 4-5 and DECISIONS.md distinguish blocking generation from asynchronous charting and establish generate/chart-before-drawing as the operational rule.
+- ✓ Time generation and charting for an XL plot of exactly 16x16 chunks.: The probe verifies 256 generated chunks with none outside the plot and profiles requests, blocking generation and the chart call; chart ticks are measured to the 256th on_chunk_charted event. docs/spikes/S5-surfaces.md reports 47-68 ms for quiet-run generation, a 0.02-0.04 ms chart call and 24 ticks (about 400 ms) for chart completion.
+- ✓ Determine whether Factorio 2.0 remote view can look at another context's surface without teleporting.: control.lua enters defines.controllers.remote on ALPHA while the character remains on BETA and records both surfaces. docs/spikes/S5-surfaces.md section 3 concludes that the client can view the remote surface without moving the character, while also documenting the controller-restoration error and workaround.
+- ✓ Recommend whether remote view should be used.: docs/spikes/S5-surfaces.md section 3 explicitly recommends against remote view for V1 context switching in favour of player.teleport(), with conditions for a possible later read-only peek. DECISIONS.md repeats that recommendation.
+- ✓ Produce the throwaway script/probe.: The diff adds test/spikes/s5-surfaces/run.sh, rcon.py and the temporary s5probe mod under test/spikes/s5-surfaces/mod/s5probe/, isolated from the production mod.
+- ✓ Produce docs/spikes/S5-surfaces.md.: The diff adds docs/spikes/S5-surfaces.md with the method, findings, timings, limitations and consequences.
+- ✓ Add DECISIONS.md entries.: docs/DECISIONS.md gains a dated KUB-27 entry covering surfaces, teleport/map view, remote view, generation/charting behaviour, ordering and measured cost.
+
+**Not shown to work**
+
+- No raw server-result JSON, profiler capture or screenshot files are included, so the documented visual comparison and performance measurements cannot be independently inspected from the diff alone.
+- No CI or other automated execution of test/spikes/s5-surfaces/run.sh is shown.
+- The unattended harness path skips chart completion when no player is connected and marks that chart check true; chart timing relies on the documented connected-client run.
+- The spike does not exercise integration with the production Kubetorio mod's context spawning, navigation or drawing code.
+
+```
+docs/DECISIONS.md                               |  41 ++++
+ docs/spikes/S5-surfaces.md                      | 191 +++++++++++++++
+ test/spikes/s5-surfaces/mod/s5probe/control.lua | 295 ++++++++++++++++++++++++
+ test/spikes/s5-surfaces/mod/s5probe/info.json   |   9 +
+ test/spikes/s5-surfaces/rcon.py                 |  74 ++++++
+ test/spikes/s5-surfaces/run.sh                  | 116 ++++++++++
+ 6 files changed, 726 insertions(+)
+```
+
+### KUB-23 Spike S1: measure RCON command size and throughput
+Pull request: https://github.com/ab2525/kubetorio/pull/6
+
+Worth a look: lightly
+
+**Acceptance**
+
+- ✓ Register a probe command, call it over RCON, and reply using rcon.print.: The script creates an s1probe mod whose commands are registered with commands.add_command and answer through rcon.print. Its Python client authenticates and sends RCON command packets, then checks the replies.
+- ✓ Measure the largest surviving RCON command and verify whether the assumed Source RCON 4096-byte cap applies.: docs/spikes/S1-rcon.md records successful commands beyond 4096 bytes and boundary probes at 100 MiB. The largest surviving packet length field was 100 MiB - 5, while 100 MiB - 4 was refused; the document derives a 104,857,575-byte encoded-payload ceiling for /kt-apply.
+- ✓ Measure the largest surviving RCON reply.: The reply-size sweep records complete rcon.print responses through 512 MiB, including the trailing newline, and states that no server-side reply cap was found up to that tested limit.
+- ✓ Measure RCON command throughput and overload or falling-behind behavior.: The document reports 59.3 sequential commands/s, 59.7 commands/s with 3500-byte payloads, and pipelined bursts through 1,000,000 commands at about 119,723/s. It defines falling behind as reply loss or mismatch, disconnects, or stalled ticks, and reports none in those tests.
+- ✓ Produce a throwaway probe script.: test/spikes/s1-rcon.sh is added as an executable standalone probe and is explicitly described as throwaway and outside CI.
+- ✓ Add docs/spikes/S1-rcon.md with the spike method and results.: The new 140-line document contains the server environment, RCON method, command-size and reply-size tables, throughput results, limitations, and conclusions.
+- ✓ Add DECISIONS.md entries setting the maxCommandBytes default and expected throughput.: docs/DECISIONS.md sets factorio.rcon.maxCommandBytes to 3500 bytes of encoded /kt-apply payload and expected throughput to 60 request/response commands/s per RCON connection, approximately 209,000 payload B/s at that command size.
+
+**Not shown to work**
+
+- No raw execution log or independent run is supplied, so the reported size boundaries and throughput measurements are not independently reproduced.
+- Replies larger than 512 MiB were not tested, so the absolute outbound reply ceiling remains unknown.
+- Throughput was measured with trivial probe commands rather than the future production /kt-apply implementation and its real per-command Lua workload.
+- No overload threshold was reached in the pipelined trivial-command tests; behavior beyond 1,000,000 queued commands remains untested.
+
+```
+docs/DECISIONS.md      |  29 ++++
+ docs/spikes/S1-rcon.md | 140 +++++++++++++++++++
+ test/spikes/s1-rcon.sh | 365 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 534 insertions(+)
+```
+
+### KUB-136 make test fails on macOS with Homebrew Go 1.21.1 (cgo LC_UUID)
+Pull request: https://github.com/ab2525/kubetorio/pull/8
+
+Worth a look: lightly
+
+**Acceptance**
+
+- ✓ `make test` no longer aborts on macOS with Homebrew Go 1.21.1 due to cgo-linked binaries missing LC_UUID (i.e., the Makefile builds/tests with cgo disabled, the remedy the ticket proposes).: The Makefile now sets and exports `CGO_ENABLED := 0` at the top level, so all go build/test recipes (including the bridge test binaries named in the ticket) run cgo-disabled; the ticket states that `CGO_ENABLED=0 make test` passes on this host.
+
+**Not shown to work**
+
+- No test output is provided showing `make test` was actually run and passed after the change (on the macOS host or elsewhere); only the agent's claim of completion.
+- No confirmation that every package still builds and tests correctly with cgo disabled (e.g., no cgo-dependent code, and no reliance on the race detector, which requires cgo).
+- The documented command-line override (`make CGO_ENABLED=1`) is not shown to have been exercised.
+
+```
+Makefile | 5 +++++
+ 1 file changed, 5 insertions(+)
+```
+
+### KUB-25 Spike S3: confirm decode_string accepts Go zlib and base64
+Pull request: https://github.com/ab2525/kubetorio/pull/3
+
+Not judged: read from git only.
+
+### KUB-26 Spike S4: choose pod prototype and measure UPS at 5,000
+Pull request: https://github.com/ab2525/kubetorio/pull/4
+
+Not judged: read from git only.
+
+### KUB-32 Spike S10: test helpers.send_udp stability on headless
+Pull request: https://github.com/ab2525/kubetorio/pull/7
+
+Not judged: read from git only.

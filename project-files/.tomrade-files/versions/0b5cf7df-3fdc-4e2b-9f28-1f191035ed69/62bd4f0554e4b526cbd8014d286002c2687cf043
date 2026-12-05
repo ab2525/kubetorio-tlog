@@ -1,0 +1,171 @@
+# Auto run, 2026-12-02
+
+5 to review · 0 merged · 0 need you · 2 failed · 0 not started · 131 min · no cost reported
+
+## Review in this order
+
+1. KUB-29 Spike S7: check RCON handling while the server is auto-paused: https://github.com/ab2525/kubetorio/pull/5
+2. KUB-23 Spike S1: measure RCON command size and throughput: https://github.com/ab2525/kubetorio/pull/6
+3. KUB-32 Spike S10: test helpers.send_udp stability on headless: https://github.com/ab2525/kubetorio/pull/7
+4. KUB-26 Spike S4: choose pod prototype and measure UPS at 5,000: https://github.com/ab2525/kubetorio/pull/4
+5. KUB-25 Spike S3: confirm decode_string accepts Go zlib and base64: https://github.com/ab2525/kubetorio/pull/3
+
+## Failed
+
+Read why on the ticket, then start it again.
+
+- KUB-27 Spike S5: prove surfaces, teleport and chunk charting cost: The session ended without delivering
+- KUB-30 Spike S8: verify mined-entity events and same-tick replacement: The session ended without delivering
+
+## Found and left for you
+
+- KUB-136 make test fails on macOS with Homebrew Go 1.21.1 (cgo LC_UUID): Found in KUB-29: This is a local macOS Go 1.21.1 toolchain issue rather than a blocker for the run: the tests pass with CGO_ENABLED=0, CI is unaffected on Linux, and changing the Makefile or supported Go toolchain should be reviewed separately.
+- KUB-136 make test fails on macOS with Homebrew Go 1.21.1 (cgo LC_UUID): Found in KUB-32: It is already on the backlog
+
+## Ticket by ticket
+
+### KUB-29 Spike S7: check RCON handling while the server is auto-paused
+Pull request: https://github.com/ab2525/kubetorio/pull/5
+
+Worth a look: as usual
+
+**Acceptance**
+
+- ✓ Determine whether the headless server processes RCON commands while auto-paused with no players.: The spike write-up records immediate RCON execution with auto_pause=true and zero players. test/spikes/s7-auto-pause.sh phase 1 probes this state with status commands, a 20-command burst, and /kt-hello.
+- ✓ Determine whether RCON commands apply their Lua effects while auto-paused, including whether those effects persist.: The probe's /s7-mutate command writes storage and creates entities, then saves and restarts the server with assertions for 24 surviving chests and the final storage marker. docs/spikes/S7-auto-pause.md reports that the mutations applied immediately and survived the restart.
+- ✓ Decide whether the world goes stale while empty.: The Answer and Decision sections of docs/spikes/S7-auto-pause.md conclude that the world does not go stale because RCON-driven state changes remain effective and persistent, and recommend continued reconciliation while empty.
+- ✓ Decide the M6 idle behavior, including rendering while empty and resynchronization on first join.: The write-up specifies normal reconciliation/rendering while empty and a mark-and-sweep resync on the first player.join after an empty period. It also states that this resync becomes required if M6 later skips nonessential empty-server rendering.
+- ✓ Provide a throwaway probe script.: test/spikes/s7-auto-pause.sh creates disposable saves, mods, configuration, and a temporary Go RCON helper, with trap-based cleanup and no production bridge package changes.
+- ✓ Provide docs/spikes/S7-auto-pause.md.: The new 133-line document contains the question, answer, API notes, probe procedure, reported results, decision, and limitations.
+- ✓ Add a DECISIONS.md entry recording the auto_pause setting.: docs/DECISIONS.md adds a dated KUB-29 entry recording auto_pause=true, auto_pause_when_players_connect=false, and only_admins_can_pause_the_game=true. deploy/compose/server-settings.json is updated consistently to auto_pause=true.
+
+**Not shown to work**
+
+- No execution log or CI result for test/spikes/s7-auto-pause.sh is supplied, so its reported measurements and PASS assertions are not independently confirmed.
+- The script exercises /kt-hello and its own probe commands, but does not exercise /kt-apply or /kt-poll despite the write-up saying that all three run while auto-paused.
+- No graphical client, joining-client replication, player.join transition, or first-join resync was exercised; the document explicitly leaves those paths to S2/S6 and the M6 implementation.
+
+```
+deploy/compose/server-settings.json |   4 +-
+ docs/DECISIONS.md                   |  31 ++-
+ docs/spikes/S7-auto-pause.md        | 133 +++++++++++
+ test/spikes/s7-auto-pause.sh        | 437 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 600 insertions(+), 5 deletions(-)
+```
+
+### KUB-23 Spike S1: measure RCON command size and throughput
+Pull request: https://github.com/ab2525/kubetorio/pull/6
+
+Worth a look: as usual
+
+**Acceptance**
+
+- ✓ Register a command, call it over RCON, and reply with rcon.print.: test/spikes/s1-rcon.sh generates a probe mod whose control.lua registers commands with commands.add_command and replies via rcon.print; its Python client authenticates over RCON and invokes those commands with the leading slash.
+- ✓ Measure the largest RCON command that survives and verify Factorio's real limit against the assumed Source RCON 4096-byte cap.: docs/spikes/S1-rcon.md has command-size tables showing payloads through 4,096 B and larger surviving, plus boundary probes identifying a 100 MiB whole-packet wire cap and a largest surviving packet length field of 104,857,595 B; docs/DECISIONS.md records the same finding.
+- ✓ Measure the largest reply that survives.: The 'Reply size' section of docs/spikes/S1-rcon.md reports complete rcon.print replies through 512 MiB, states that no server-side reply cap was found, and documents the trailing newline.
+- ✓ Measure how many commands per second the server accepts before falling behind.: The 'Throughput' section of docs/spikes/S1-rcon.md defines falling behind as reply loss/mismatch, disconnect, or tick stall; it reports 59.3 sequential commands/s, 59.7 commands/s with a 3,500-byte payload, and pipelined bursts up to 1,000,000 commands at about 119,723/s without observed overload.
+- ✓ Produce a throwaway script.: test/spikes/s1-rcon.sh is added as an executable probe and explicitly marked throwaway and outside CI, with a --quick mode for skipping the large boundary probes.
+- ✓ Produce docs/spikes/S1-rcon.md.: docs/spikes/S1-rcon.md is added with method, environment, command-size and reply-size results, throughput results, and conclusions.
+- ✓ Add DECISIONS.md entries setting the maxCommandBytes default and expected throughput.: The 2026-12-02 KUB-23 entry in docs/DECISIONS.md sets factorio.rcon.maxCommandBytes to 3,500 bytes of encoded /kt-apply payload and expected throughput to 60 request/response commands/s per RCON connection.
+
+**Beyond what the ticket asked**
+
+- docs/DECISIONS.md also adds guidance on the bridge's --rcon-max-packet-size policy and future /kt-dump page sizing, which goes beyond the requested maxCommandBytes and throughput decisions.
+
+**Not shown to work**
+
+- No raw probe output, server log, or CI artifact is included to prove test/spikes/s1-rcon.sh was executed, so the reported numbers cannot be independently checked from this material.
+- The rationale that a 3,500-byte command 'fits one tick' and bounds per-tick Lua work was not demonstrated with the real /kt-apply path; the probe used synthetic commands with trivial handlers.
+- Throughput was documented only for a single loopback RCON connection to the pinned 2.0.77 image under Rosetta emulation; remote-network, multi-connection, player-loaded, and real-workload behavior remain untested.
+- The actual maximum reply size remains unknown above the tested 512 MiB lower bound.
+
+```
+docs/DECISIONS.md      |  28 ++++
+ docs/spikes/S1-rcon.md | 140 +++++++++++++++++++
+ test/spikes/s1-rcon.sh | 365 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 533 insertions(+)
+```
+
+### KUB-32 Spike S10: test helpers.send_udp stability on headless
+Pull request: https://github.com/ab2525/kubetorio/pull/7
+
+Worth a look: lightly
+
+**Acceptance**
+
+- ✓ With --enable-lua-udp, test helpers.send_udp to localhost for stability on the pinned headless build under load.: test/spikes/s10-udp/run.sh starts the pinned image with --enable-lua-udp 34198 and drives on_tick send load to 127.0.0.1. docs/spikes/S10-udp.md records Factorio 2.0.77 results, including sustained 60,000-byte sends at 10/tick with no send-path crash or loss while the receiver drained.
+- ✓ Exercise the 256 KB receive-buffer condition.: run.sh includes paused-60KB-10 with a 131072-byte buffer request; docs/spikes/S10-udp.md explains that Linux doubles this to 256 KiB and reports approximately 25% datagram loss during the paused-consumer run.
+- ✓ Address the known headless crash reports.: The recv_crash_case in run.sh tests a pending datagram followed by helpers.recv_udp() against a no-receive control. docs/spikes/S10-udp.md documents the TickClosure.cpp crash, its no-receive control, and six independent reproductions, isolating the crash to the receive path.
+- ✓ Keep any UDP role limited to a faster event path, with RCON remaining primary.: docs/DECISIONS.md chooses not to adopt helpers.send_udp, states that RCON remains the only transport, and says the server entrypoint must not pass --enable-lua-udp. No production transport code is changed.
+- ✓ Produce a throwaway test script or harness.: test/spikes/s10-udp/ contains run.sh, the probe mod, udptool, rcon.py, and bench.py. run.sh identifies itself as a throwaway harness and is not wired into Make or CI.
+- ✓ Write docs/spikes/S10-udp.md.: The new docs/spikes/S10-udp.md contains the question, method, measurements, crash findings, size and buffer limits, recommendation, and reproduction instructions.
+- ✓ Record an adopt or do-not-adopt decision in DECISIONS.md.: docs/DECISIONS.md adds a 2026-12-02 KUB-32 entry explicitly headed 'Decision: do not adopt helpers.send_udp', with reasons and conditions for revisiting it.
+
+**Not shown to work**
+
+- No raw server logs or receiver JSON are included, so the reported UPS, loss, and crash numbers cannot be independently audited from the diff without rerunning the harness.
+- The checked-in run.sh matrix does not regenerate every result row published in S10-udp.md, notably the 8 KiB case and several 50/100/1,000-sends-per-tick cases.
+
+```
+docs/DECISIONS.md                          |  28 ++++
+ docs/spikes/S10-udp.md                     | 173 +++++++++++++++++++
+ test/spikes/s10-udp/bench.py               |  26 +++
+ test/spikes/s10-udp/mod/s10udp/control.lua | 130 +++++++++++++++
+ test/spikes/s10-udp/mod/s10udp/info.json   |   9 +
+ test/spikes/s10-udp/rcon.py                |  68 ++++++++
+ test/spikes/s10-udp/run.sh                 | 257 +++++++++++++++++++++++++++++
+ test/spikes/s10-udp/udptool/main.go        | 189 +++++++++++++++++++++
+ 8 files changed, 880 insertions(+)
+```
+
+### KUB-26 Spike S4: choose pod prototype and measure UPS at 5,000
+Pull request: https://github.com/ab2525/kubetorio/pull/4
+
+Worth a look: lightly
+
+**Acceptance**
+
+- ✓ Compare the assembling-machine prototype (a) with the simple-entity-with-owner prototype (b).: test/spikes/s4-pod-prototype.sh defines both candidates, including the void-powered hidden recipe for (a) and five state variations for (b); docs/spikes/S4-pod-prototype.md compares their behavior and update cost.
+- ✓ Place 5,000 of each candidate on a headless server and measure UPS.: The probe starts a headless server, places 5,000 entities per candidate, samples game.tick over 30 seconds, and runs 6,000-tick benchmarks. The spike document records 5,000-entity results of 60.00 UPS for (a) and 59.99 UPS for (b), plus uncapped update-only measurements.
+- ✓ Prefer candidate (a) if it works and record the prototype choice.: Both docs/DECISIONS.md and docs/spikes/S4-pod-prototype.md select (a), citing working/crafting status, advancing crafting progress, and animation freezing through disabled_by_script.
+- ✓ Produce a throwaway mod/script.: test/spikes/s4-pod-prototype.sh generates the temporary s4probe mod and a temporary Go RCON helper, with cleanup handled on exit.
+- ✓ Produce docs/spikes/S4-pod-prototype.md.: The new document contains the question, candidate implementations, method, results, and consequences.
+- ✓ Add a DECISIONS.md entry containing the choice and UPS numbers.: The 2026-12-02 KUB-26 entry selects (a) and records the live 60.00/59.99/60.00 UPS figures and the update-only benchmark timings and rates.
+
+**Not shown to work**
+
+- No raw server, RCON, or benchmark output is included, so the reported 5,000-entity runs and timings cannot be independently confirmed from the supplied material.
+- The native animation was inferred from headless entity state and crafting progress, not visually checked in a client.
+- The one-client replication cost and full 55-UPS client/server budget were not measured; the benchmark figures are update-only.
+- The reported measurements are specific to the native macOS arm64 server on an Apple M3 Pro, not the pinned Linux environment.
+
+```
+docs/DECISIONS.md               |  19 ++
+ docs/spikes/S4-pod-prototype.md | 129 ++++++++
+ test/spikes/s4-pod-prototype.sh | 680 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 828 insertions(+)
+```
+
+### KUB-25 Spike S3: confirm decode_string accepts Go zlib and base64
+Pull request: https://github.com/ab2525/kubetorio/pull/3
+
+Worth a look: lightly
+
+**Acceptance**
+
+- ✓ Determine whether helpers.decode_string accepts Go compress/zlib plus base64 or expects raw DEFLATE (compress/flate).: test/spikes/s3-encoding.sh probes both encodings through /s3-decode. docs/spikes/S3-encoding.md records that zlib plus standard base64 decoded successfully, while raw DEFLATE returned nil, and docs/DECISIONS.md states the same conclusion.
+- ✓ Round-trip a sample protocol envelope through helpers.json_to_table.: The probe's decode_probe function passes decoded JSON to helpers.json_to_table. Its Go checks compare the original sampleEnvelope and nested values including v, seq, op count, connected, key, position, badges, and tags; the documented result reports envelope-checks=true. The script also checks the reverse helpers.encode_string path back through Go zlib.
+- ✓ Produce a throwaway script.: test/spikes/s3-encoding.sh is a self-contained executable probe that creates temporary Factorio and Go artifacts, starts a disposable headless server, and removes its temporary files through an EXIT trap.
+- ✓ Produce docs/spikes/S3-encoding.md.: The new docs/spikes/S3-encoding.md contains the question, answer, exact protocol encoding, probe instructions, and a recorded PASS transcript.
+- ✓ Add a DECISIONS.md entry naming the exact encoding the protocol package must use.: docs/DECISIONS.md adds a KUB-25 entry requiring internal/protocol to use compress/zlib followed by base64.StdEncoding, and to decode with base64.StdEncoding followed by zlib.NewReader.
+
+**Not shown to work**
+
+- No CI result, raw server log, or independent rerun is included; the successful live-Factorio 2.0.77 execution is shown only by the recorded transcript in docs/spikes/S3-encoding.md.
+
+```
+docs/DECISIONS.md          |  17 ++
+ docs/spikes/S3-encoding.md |  86 ++++++++++
+ test/spikes/s3-encoding.sh | 408 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 511 insertions(+)
+```

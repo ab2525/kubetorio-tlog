@@ -1,0 +1,51 @@
+# KUB-21 — Owner decisions for spec §14 (worksheet)
+
+Status: **AWAITING OWNER ANSWERS.** Nothing below has been decided by the owner yet.
+Once each answer is filled in, copy it into `docs/DECISIONS.md` (one entry per question) or a decision note under `.tomrade/docs/decisions/`.
+
+Source: `kubetorio-spec.md` §14, with context from §§3, 8, 9, 12, 13.
+
+| # | Question | Needed before | Owner answer | Date |
+|---|----------|---------------|--------------|------|
+| 1 | Final name | Before M6 packaging / portal page (in practice, before repo/module names harden in M0) | confirmed kubetorio | |
+| 2 | Bridge language | **M0** | confirmed go | |
+| 3 | First real cluster after kind; who else gets join access | First non-kind rollout (after M2, before `dryrun`/`operate`) | linode-staging first, then staging-njwe/staging-txdl | |
+| 4 | Should pod logs ever be viewable? | Before logs feature ships (M3 inspect) | yes offer a global switch to enable or disable | |
+| 5 | V3: first Git provider | **M12** | github| |
+| 6 | V4: Terraform provider, node-join path, pools per-node vs by count | **M13** (scale-down in M15) | aws, openstack, and incus | |
+| 7 | Public mod portal listing or private-only distribution | **M6** packaging | _pending_ | |
+
+---
+
+## 1. Final name
+`kubetorio` is a placeholder. Affects: mod name in `info.json` (mod portal names are effectively permanent), Go module path, Helm chart, repo name, `/kt-*` command prefix.
+Considerations: §13 — check Kubernetes and Factorio brand/trademark guidelines before using either mark in a name or logo on a portal page.
+- Answer: ______  (or "keep kubetorio")
+
+## 2. Bridge language
+Spec specifies Go (client-go informers, impersonation, envtest). Decision note 0001 already records "Go bridge" as accepted for the bootstrap, citing this open question — **owner confirmation is still required** to close question 2.
+- Answer: ☐ Confirm Go  ☐ Other: ______
+
+## 3. First real cluster and join access
+§9 rollout order: kind → a non-production cluster in `observe` → `dryrun` → `operate` on an allowlisted sandbox namespace.
+§9 read visibility: everyone who can join sees whatever the bridge's read account can see, and saves are sensitive.
+- First real cluster (name / environment / distribution): ______
+- People granted join access (Factorio usernames + mapped K8s identity): ______
+- Read scope for the bridge's account on that cluster (namespaces): ______
+
+## 4. Pod logs
+Log lines sent into the game reach every connected client and land in the save (§9). Spec default: off per context, never enabled where logs may carry credentials.
+- Answer: ☐ Never  ☐ Opt-in per context (allowlisted namespaces only)  ☐ Other: ______
+
+## 5. V3 Git provider (first implementation behind the interface)
+- Answer: ☐ GitHub  ☐ GitLab  ☐ Gitea/Forgejo  ☐ Bitbucket  ☐ Other: ______  (self-hosted or SaaS? ______)
+
+## 6. V4 Terraform
+- Terraform cloud provider(s): ______ (e.g. aws / google / azurerm / proxmox / other)
+- Node-join path: ______ (e.g. managed node group / ASG + bootstrap script / kubeadm join / cloud-init / k3s agent)
+- Pool sizing: ☐ Keyed per node (map/for_each — scale-down possible)  ☐ By count (scale-down refused, §M15)  ☐ Mixed
+- Default runner: ☐ `pr` (existing pipeline)  ☐ `local`; pipeline in use: ______
+
+## 7. Mod distribution
+- Answer: ☐ Public mod portal listing OK  ☐ Private only (manual copy, documented per spike S6)
+- If public: confirm brand-guideline check (§13) before using logos.

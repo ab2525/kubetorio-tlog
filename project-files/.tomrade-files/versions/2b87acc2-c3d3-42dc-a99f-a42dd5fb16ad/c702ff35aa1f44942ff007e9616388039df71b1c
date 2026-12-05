@@ -1,0 +1,75 @@
+# KUB-21 — Owner decisions for spec §14 (worksheet)
+
+Status: **OWNER ANSWERED ALL 7 QUESTIONS (2026-12-01). Follow-ups remain on Q3, Q6, and one point in Q4 (marked ⚠ below).**
+Once the follow-ups are closed, copy each answer into `docs/DECISIONS.md` (one entry per question) or a decision note under `.tomrade/docs/decisions/`.
+
+Source: `kubetorio-spec.md` §14, with context from §§3, 8, 9, 12, 13.
+
+| # | Question | Needed before | Owner answer | Date |
+|---|----------|---------------|--------------|------|
+| 1 | Final name | Before M6 packaging / portal page (in practice, before repo/module names harden in M0) | confirmed kubetorio | 2026-12-01 |
+| 2 | Bridge language | **M0** | confirmed go | 2026-12-01 |
+| 3 | First real cluster after kind; who else gets join access | First non-kind rollout (after M2, before `dryrun`/`operate`) | linode-staging first, then staging-njwe/staging-txdl | 2026-12-01 |
+| 4 | Should pod logs ever be viewable? | Before logs feature ships (M3 inspect) | yes offer a global switch to enable or disable | 2026-12-01 |
+| 5 | V3: first Git provider | **M12** | github | 2026-12-01 |
+| 6 | V4: Terraform provider, node-join path, pools per-node vs by count | **M13** (scale-down in M15) | aws, docker, openstack, and incus | 2026-12-01 |
+| 7 | Public mod portal listing or private-only distribution | **M6** packaging | public distribution | 2026-12-01 |
+
+---
+
+## 1. Final name
+`kubetorio` is a placeholder. Affects: mod name in `info.json` (mod portal names are effectively permanent), Go module path, Helm chart, repo name, `/kt-*` command prefix.
+Considerations: §13 — check Kubernetes and Factorio brand/trademark guidelines before using either mark in a name or logo on a portal page.
+- Answer: ☑ **Keep `kubetorio`** as the final name.
+- Consequence: the placeholder caveat is removed. `kubetorio` becomes the permanent mod portal name, Go module path, Helm chart name and repo name. The `/kt-*` command prefix stays.
+
+## 2. Bridge language
+Spec specifies Go (client-go informers, impersonation, envtest). Decision note 0001 already records "Go bridge" as accepted for the bootstrap, citing this open question.
+- Answer: ☑ **Confirm Go**. The owner's confirmation closes question 2, and decision note 0001 stands as written.
+
+## 3. First real cluster and join access
+§9 rollout order: kind → a non-production cluster in `observe` → `dryrun` → `operate` on an allowlisted sandbox namespace.
+§9 read visibility: everyone who can join sees whatever the bridge's read account can see, and saves are sensitive.
+- First real cluster: ☑ **`linode-staging`**
+- Next clusters: ☑ **`staging-njwe`**, then **`staging-txdl`**
+- Each cluster goes through the §9 rollout order separately: `observe` → `dryrun` → `operate` on an allowlisted sandbox namespace.
+- ⚠ **Still open:** who else gets join access (Factorio usernames plus mapped K8s user/groups). The question asks for this, but the answer doesn't cover it yet.
+- ⚠ **Still open (optional):** the bridge read account's namespace scope on `linode-staging`. If left unset, it defaults to whatever the read-only RBAC grants, and with no secrets per §9.
+
+## 4. Pod logs
+Log lines sent into the game reach every connected client and land in the save (§9). Spec default: off per context, never enabled where logs may carry credentials.
+- Answer: ☑ **Yes, logs can be viewable.** Add a **global switch** to turn pod logs on or off.
+- Suggested default: **off**, matching §9.
+- ⚠ **Differs from the spec:** §9 makes the switch *per context* and says logs are never enabled where they may carry credentials. The owner asked for a *global* switch. Please confirm one of these:
+  - ☐ Global switch only (one setting for every context)
+  - ☐ Global switch plus the per-context setting from §9 (logs show only when both are on)
+- Whatever is chosen, enabling logs means every connected player sees every log line, and the lines are stored in saves (§9). The docs and the toggle's description must say so.
+
+## 5. V3 Git provider (first implementation behind the interface)
+- Answer: ☑ **GitHub** is the first implementation behind the Git provider interface (M12).
+- ⚠ **Minor, still open:** github.com (SaaS) or GitHub Enterprise Server? If unanswered, assume github.com, with the API base URL configurable.
+
+## 6. V4 Terraform
+- Terraform providers: ☑ **aws, docker, openstack, incus**
+  - Note: the design is provider-agnostic (§12 V4). The M14 no-cloud harness could likely use the `docker` or `incus` provider. This still needs checking against the kwok / `terraform_data` + k3d option in M14.
+- ⚠ **Still open:** node-join path for each provider (e.g. ASG + bootstrap / EKS managed node group on aws, cloud-init + kubeadm/k3s join on openstack and incus, k3d/kind node on docker).
+- ⚠ **Still open (decides scale-down):** pool sizing.
+  - ☐ Keyed per node (map/for_each): scale-down possible
+  - ☐ By count: scale-down refused, per M15
+  - ☐ Mixed, varying by provider
+- ⚠ **Still open:** default runner. ☐ `pr` (existing pipeline; spec default for anything real) ☐ `local`. Pipeline in use: ______
+
+## 7. Mod distribution
+- Answer: ☑ **Public mod portal listing.**
+- Consequences:
+  - M6 packaging targets the Factorio mod portal under the name `kubetorio`.
+  - The spike S6 private-distribution fallback isn't needed for releases, though it stays useful for local development.
+  - Before any logo appears on the portal page, check the brand guidelines from §13: Kubernetes/CNCF and Factorio/Wube. Reference vanilla graphics by path; don't redistribute them.
+
+---
+
+## Follow-ups needed from the owner
+1. Q3: who else gets join access (Factorio usernames → K8s identities).
+2. Q4: global switch only, or global plus per-context?
+3. Q6: node-join path per provider; pools keyed per node or by count; default runner.
+4. (Minor) Q5: github.com or GitHub Enterprise Server.

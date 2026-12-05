@@ -1,0 +1,85 @@
+# Auto run, 2026-12-04
+
+1 to review · 2 merged · 0 need you · 0 failed · 1 not started · 236 min · no cost reported
+
+## Review in this order
+
+1. KUB-28 Spike S6: test client join and mod sync with a private mod: https://github.com/ab2525/kubetorio/pull/13
+
+## Not started
+
+- KUB-33 Resolve remaining VERIFYs, revise budgets, record pinned versions: Blocked by KUB-28, which did not get through
+
+## Found and left for you
+
+- KUB-137 Parallel Factorio spike runs kill each other's server/client processes: Found in KUB-28: This is a test-harness coordination issue rather than a product defect, and the finding says the current S6 run can proceed in a quiet window, while durable cross-session serialization is a separate infrastructure change to review.
+
+## Ticket by ticket
+
+### KUB-28 Spike S6: test client join and mod sync with a private mod
+Pull request: https://github.com/ab2525/kubetorio/pull/13
+
+Not merged: GitHub did not merge https://github.com/ab2525/kubetorio/pull/13:   gh pr checkout 13 && git fetch origin main && git merge origin/main
+
+Worth a look: as usual
+
+**Acceptance**
+
+- ✓ Determine with a real client whether a client can join when the mod is not on the mod portal.: The spike report sections 1 and 4 and script phases 1 and 4 record `ModsMismatch` without a local copy, then `PlayerJoinGame` and `[JOIN] ab2525 joined the game` after the matching zip was copied and enabled.
+- ✓ Determine what join-time mod sync does with a private mod, including whether it makes the client join-ready.: The report records the portal-catalogue download, restart, disabled `s6private` entry at server version 0.0.1, and absence of a downloaded zip. It also shows that `--sync-mods` prints `Mods synced` and exits 0 in that state; script phases 2 and 3 check the disabled/no-zip and enabled/local-zip transitions.
+- ✓ Document the manual copy procedure for development.: The report's 'Manual copy procedure for development' section covers `make mod-zip`, copying the zip into `~/Library/Application Support/factorio/mods/`, enabling Kubetorio, verifying or replacing it with the exact server version, and joining `127.0.0.1:34197` with the game password.
+- ✓ Use the Steam Factorio client on this Mac.: The script locates the macOS Steam `factorio.app` binary and drives the graphical client with `--mp-connect`; the report identifies a mac-arm64 Steam 2.1.25 client and loopback server.
+- ✓ Account for version pinning in the spike's findings.: The report includes 'Version caveat' and 'Exact version matters' sections, distinguishes the 2.1.25 test binary from the 2.0.77 project pin, and establishes that a private client zip must exactly match the server's mod version.
+- ? Leave no Factorio instance running and restore the client's mod folder after the run.: no evidence
+- ✓ Produce the requested throwaway script.: Executable `test/spikes/s6-mod-sync.sh` is added. It builds the private probe, runs the server/client and sync checks, refuses to start over an existing Factorio process, and contains process-cleanup and mod-folder backup/restore logic.
+- ✓ Produce `docs/spikes/S6-mod-sync.md` and a `DECISIONS.md` entry.: The diff adds the spike report and a dated KUB-28 entry in `docs/DECISIONS.md` containing the findings, manual procedure, version caveat, distribution consequence, and evidence link.
+- ✓ Feed the distribution question with a decision-relevant consequence.: The KUB-28 decision entry states that private development requires an exact-version manual handoff to every client for each update, while decision 0002's public-portal target remains the lower-friction option.
+
+**Not shown to work**
+
+- Behaviour on the project-pinned Factorio 2.0.77 client, especially the actual GUI sync dialog and restart behaviour; the run used 2.1.25 and the report explicitly defers this check.
+- An end-to-end development join using the real `dist/kubetorio_<version>.zip` and a `make dev` server; the successful real-client join used the generated `s6private` 0.0.1 probe, and the documented `make mod-zip` path was not the path exercised.
+- The final process list and a before/after comparison of the client mod folder. The script implements cleanup and the report says both were clean, but no post-run output is included.
+- Any update to the separate owner decisions ticket; the material shows the distribution consequence in `docs/DECISIONS.md`, not a change to that ticket.
+
+```
+docs/DECISIONS.md          |  34 +++++
+ docs/spikes/S6-mod-sync.md | 228 ++++++++++++++++++++++++++++++
+ test/spikes/s6-mod-sync.sh | 335 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 597 insertions(+)
+```
+
+### KUB-31 Spike S9: confirm game state reaches all peers
+Pull request: https://github.com/ab2525/kubetorio/pull/12
+
+Worth a look: as usual
+
+**Acceptance**
+
+- ✓ Use the Steam client with a loopback --mp-connect peer if possible; otherwise inspect peer-side state through the save and explicitly state what could not be shown.: The report's Method and 'What could not be shown' sections document the Steam/loopback setup, the failed second-client attempt, the save and captured served-map fallback, and the absence of a second live non-target peer view. DECISIONS.md records the same limitation.
+- ✓ Confirm that bridge-sent world labels reach peers and land in the save.: S9-visibility.md Findings 1 and 4 report the label token and chart tag in server and client state, and the token in s9/level.dat0 of both the server save and the map archive served to the rejoining client.
+- ✓ Confirm that a GUI payload opened for only one player reaches peers and lands in the save.: Findings 2 and 4 report the GUI payload in replicated-command receipts and client-readable GUI state, in s9/level.dat1 of the server save and served map, and still present after restart while the player was disconnected.
+- ✓ Confirm that player-visible log lines reach peers and land in the save.: Finding 3 reports the game.print token and the pod-log GUI text on the client and in level.dat1 and the served map. It also distinguishes log(), which wrote peer-local diagnostic output and was absent from the save.
+- ✓ Produce the throwaway spike script.: The diff adds executable test/spikes/s9-visibility.sh as the throwaway harness.
+- ✓ Produce docs/spikes/S9-visibility.md.: The diff adds docs/spikes/S9-visibility.md with the answer, method, findings, limitations, version caveat, and consequences.
+- ✓ Add a DECISIONS.md entry.: docs/DECISIONS.md gains a 2026-12-04 KUB-31 entry covering shared read visibility, saves as the disclosure boundary, log() behavior, and the version caveat.
+- ? Leave no Factorio process running when finished.: no evidence
+
+**Not shown to work**
+
+- A stable two-client session and a second, non-target player's live view of another player's GUI were not shown; the report relies on save and served-map evidence instead.
+- Behavior on the project-pinned Factorio 2.0.77 is unverified; the reported run used 2.1.25.
+- The supplied material contains no raw run log or retained peer/save artifacts behind the reported 28/28 checks.
+- The final machine state is not shown, so the absence of a running Factorio process after completion is unverified; only the script's cleanup logic is present.
+
+```
+docs/DECISIONS.md            |  36 ++
+ docs/spikes/S9-visibility.md | 227 ++++++++++++
+ test/spikes/s9-visibility.sh | 862 +++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 1125 insertions(+)
+```
+
+### KUB-24 Spike S2: verify RCON-driven changes replicate without desync
+Pull request: https://github.com/ab2525/kubetorio/pull/11
+
+Not judged: read from git only.

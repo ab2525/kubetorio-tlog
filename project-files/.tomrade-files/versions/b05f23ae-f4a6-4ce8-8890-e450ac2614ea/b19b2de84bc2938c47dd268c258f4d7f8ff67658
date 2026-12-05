@@ -1,0 +1,75 @@
+# Auto run, 2026-12-01
+
+1 to review · 0 merged · 0 need you · 0 failed · 7 not started · 17 min · no cost reported
+
+## Review in this order
+
+1. KUB-22 Scaffold repo skeleton with /kt-hello and headless boot CI: https://github.com/ab2525/kubetorio/pull/2
+
+## Not started
+
+- KUB-23 Spike S1: measure RCON command size and throughput: Waits for KUB-22 to be merged
+- KUB-25 Spike S3: confirm decode_string accepts Go zlib and base64: Waits for KUB-22 to be merged
+- KUB-26 Spike S4: choose pod prototype and measure UPS at 5,000: Waits for KUB-22 to be merged
+- KUB-27 Spike S5: prove surfaces, teleport and chunk charting cost: Waits for KUB-22 to be merged
+- KUB-29 Spike S7: check RCON handling while the server is auto-paused: Waits for KUB-22 to be merged
+- KUB-30 Spike S8: verify mined-entity events and same-tick replacement: Waits for KUB-22 to be merged
+- KUB-32 Spike S10: test helpers.send_udp stability on headless: Waits for KUB-22 to be merged
+
+## Ticket by ticket
+
+### KUB-22 Scaffold repo skeleton with /kt-hello and headless boot CI
+Pull request: https://github.com/ab2525/kubetorio/pull/2
+
+Worth a look: as usual
+
+**Acceptance**
+
+- ✓ Repository layout follows spec 11: docs/ with DECISIONS.md and spikes/, the four mod/kubetorio files, bridge Go module, deploy/compose, test/, and Makefile.: The diff adds docs/DECISIONS.md, docs/spikes/README.md, deploy/compose files, test/e2e and test/fixtures/demo files, bridge packages, and Makefile targets. The changed-files list includes mod/kubetorio/control.lua and info.json, while the documented bootstrap layout includes data.lua and settings.lua.
+- ? The mod loads and registers /kt-hello, returning both mod version and protocol version.: no evidence
+- ? Every mod command rejects player_index ~= nil, making commands RCON-only.: no evidence
+- ✓ The bridge provides a minimal RCON client and calls /kt-hello.: bridge/internal/rcon/client.go implements authenticated RCON connection and command execution; bridge/cmd/kubetorio/main.go fetchHello calls client.Execute("/kt-hello"). RCON client tests exercise authentication and execution.
+- ✓ The bridge refuses a major protocol-version mismatch.: bridge/internal/protocol/protocol.go CheckCompatible returns MajorMismatchError when the mod major differs from the bridge major. Both hello and run commands call it, and TestHelloCheckCompatible covers a 2.0 response.
+- ✓ A pinned Factorio 2.0.x headless server is provided in a container image.: deploy/compose/Dockerfile.factorio defaults to FACTORIO_VERSION=2.0.77, downloads the linux64 headless package, and verifies its SHA-256 before installation.
+- ✓ The explicit mod list disables space-age, quality, and elevated-rails.: deploy/compose/mod-list.json explicitly sets enabled=false for elevated-rails, quality, and space-age, while enabling base and kubetorio.
+- ✓ server-settings.json disables visibility, enables user verification, sets a password, and disables or protects autosave.: deploy/compose/server-settings.json sets public and lan visibility to false, require_user_verification to true, game_password to "kubetorio", and autosave_interval to 0.
+- ✓ CI runs the Go tests.: The existing CI job runs make test, and the Makefile defines test as cd bridge followed by go test ./....
+- ? CI includes a job that boots the pinned headless server with the mod and obtains the protocol version from /kt-hello over RCON.: no evidence
+- ✓ make dev creates a kind cluster, applies demo manifests, builds the mod zip, and starts the server with loopback RCON plus the bridge.: The Makefile dev target depends on mod-zip, creates the kind cluster if absent, applies test/fixtures/demo, and starts compose. compose.yaml defines factorio and bridge services, sets RCON_BIND=127.0.0.1:27015, and places the bridge in the Factorio network namespace.
+- ✓ make dev prints the game connect address.: The Makefile dev target prints "Factorio: 127.0.0.1:34197" and the game password after starting the stack.
+
+**Not shown to work**
+
+- The supplied material does not include control.lua contents, so actual mod loading, /kt-hello registration and response fields, and the player_index RCON-only guard remain unverified.
+- The supplied material does not include test/e2e/kt-hello.sh contents, so the headless boot and RCON protocol-version query performed by that script remain unverified.
+- No CI run, Go test result, Docker image build, Factorio boot, or end-to-end test result is supplied.
+- make dev was not shown running end to end, including kind setup, manifest application, mod loading, bridge handshake, and a client connection.
+- Host access to the RCON address printed by make dev is unverified and appears unsupported by compose.yaml: it prints 127.0.0.1:27015 but publishes only 34197/udp, not 27015/tcp.
+- Spec 0.6 is not included, so any additional definition-of-done requirements cannot be assessed.
+
+```
+.dockerignore                             |   4 +
+ .github/workflows/ci.yml                  |  21 ++++
+ CLAUDE.md                                 |  24 ++--
+ Makefile                                  |  33 +++++-
+ bridge/cmd/kubetorio/main.go              | 171 ++++++++++++++++++++++++++-
+ bridge/internal/protocol/protocol.go      |  80 +++++++++++++
+ bridge/internal/protocol/protocol_test.go |  78 +++++++++++++
+ bridge/internal/rcon/client.go            | 186 ++++++++++++++++++++++++++++++
+ bridge/internal/rcon/client_test.go       | 108 +++++++++++++++++
+ deploy/compose/Dockerfile.bridge          |  10 ++
+ deploy/compose/Dockerfile.factorio        |  24 ++++
+ deploy/compose/compose.yaml               |  37 ++++++
+ deploy/compose/entrypoint.sh              |  17 +++
+ deploy/compose/mod-list.json              |   9 ++
+ deploy/compose/server-settings.json       |  43 +++++++
+ docs/DECISIONS.md                         |  38 ++++++
+ docs/spikes/README.md                     |   4 +
+ mod/kubetorio/control.lua                 |  43 ++++++-
+ mod/kubetorio/info.json                   |   2 +-
+ test/e2e/kt-hello.sh                      |  56 +++++++++
+ test/fixtures/demo/deployment.yaml        |  22 ++++
+ test/fixtures/demo/namespace.yaml         |   6 +
+ test/fixtures/demo/service.yaml           |  13 +++
+ 23 files changed, 1016 insertions(+), 13 deletions(-)
+```
