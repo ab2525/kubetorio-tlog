@@ -14,13 +14,14 @@
     "buildpage",
     "code_link",
     "inbox",
+    "memory",
     "nightshift",
     "schedules"
   ],
   "logWindowDays": 30,
   "snapshot": {
-    "digest": "d3e1ea652153c9a870b5cfe6c95a807481cc97a3667954620ef16d65531fd2f5",
-    "at": 1796488368929,
+    "digest": "1ef20dac7827123582a9ecbaf134859805555e4e4eac820e71b29fda4d77b484",
+    "at": 1796488370126,
     "checkpoint": {
       "2fd522cb7e74": 325
     }
