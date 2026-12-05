@@ -1,0 +1,8 @@
+# The cache never belongs in a folder — only this text does; the files keep a repository of their own.
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.tmp
+/files/
+/files-archive/

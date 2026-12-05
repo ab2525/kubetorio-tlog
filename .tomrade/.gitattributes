@@ -1,0 +1,8 @@
+# One row per line, sorted by id: git may keep both sides of a clash and Tomrade settles duplicate ids by its log.
+state/*.jsonl merge=union
+log/*.jsonl merge=union
+plugins/**/*.jsonl merge=union
+# LF on every machine: the manifest's digest covers these bytes, and core.autocrlf=true would check them out as CRLF.
+*.jsonl text eol=lf
+*.json text eol=lf
+*.md text eol=lf

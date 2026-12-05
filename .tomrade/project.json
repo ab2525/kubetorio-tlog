@@ -1,0 +1,29 @@
+{
+  "v": 2,
+  "schemaVersion": 15,
+  "project": {
+    "id": "036e6c4f-4ad8-4e7b-94c4-ea689b8d9602",
+    "name": "Kubetorio",
+    "description": "Kubetorio",
+    "key_prefix": "KUB",
+    "created_at": 1796173713135
+  },
+  "repo": "dedicated",
+  "exports": [
+    "agent",
+    "buildpage",
+    "code_link",
+    "inbox",
+    "memory",
+    "nightshift",
+    "schedules"
+  ],
+  "logWindowDays": 30,
+  "snapshot": {
+    "digest": "1ef20dac7827123582a9ecbaf134859805555e4e4eac820e71b29fda4d77b484",
+    "at": 1796488074058,
+    "checkpoint": {
+      "2fd522cb7e74": 325
+    }
+  }
+}
