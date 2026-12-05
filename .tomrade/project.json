@@ -10,6 +10,7 @@
   },
   "repo": "dedicated",
   "exports": [
+    "agent",
     "buildpage",
     "code_link",
     "inbox",
@@ -18,8 +19,8 @@
   ],
   "logWindowDays": 30,
   "snapshot": {
-    "digest": "dd757f888226db39aacf05f0070507541428cdbbbbc028c2ca28114456981c71",
-    "at": 1796488252664,
+    "digest": "d3e1ea652153c9a870b5cfe6c95a807481cc97a3667954620ef16d65531fd2f5",
+    "at": 1796488368929,
     "checkpoint": {
       "2fd522cb7e74": 325
     }
