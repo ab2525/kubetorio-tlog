@@ -22,7 +22,7 @@ Raw DEFLATE is not accepted by Factorio. Event batches use the same encoding whe
 {"v":1,"seq":1042,"ops":[ ... ]}
 ```
 
-- `v` is the protocol major version and must match exactly.
+- `v` is the protocol major version and must match exactly. Unknown ops are reported as errors while the rest of the envelope is applied.
 - `seq` identifies the command. When one batch is split across commands, the first command uses the caller's `seq` and each following command increments it by one.
 - `ops` are applied in order. Every op is idempotent and keyed; delivery is at-least-once.
 
