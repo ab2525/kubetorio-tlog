@@ -17,11 +17,11 @@ Record the second person's own words. Do not fill these from the fixture or this
 
 1. **What do the three large outlined areas represent? What makes one distinct?**
 
-   Answer:
+   Answer: a district is a namespace
 
 2. **Where is a workload? What visual grouping suggests that?**
 
-   Answer:
+   Answer: within a namespace, the hazard area
 
 3. **Where is a pod? How is it different from the larger node or service structures?**
 
