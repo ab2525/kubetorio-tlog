@@ -1,6 +1,6 @@
 ---
 title: "Owner answers to spec §14 open questions"
-status: accepted
+status: superseded
 date: 2026-12-02
 areas: ["naming","language","rollout","join access","pod logs","git provider","terraform","node join","distribution","packaging"]
 ---
