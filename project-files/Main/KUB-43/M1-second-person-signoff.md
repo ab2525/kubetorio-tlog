@@ -29,11 +29,11 @@ Record the second person's own words. Do not fill these from the fixture or this
 
 4. **Does the whole fixture look like a factory? Which parts make it read that way?**
 
-   Answer: 
+   Answer: belts and machines
 
 5. **What is ambiguous or unreadable?**
 
-   Answer:
+   Answer:I think I got it
 
 ## Second-person result
 
