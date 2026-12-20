@@ -1,2 +1,4 @@
 - After KUB-140 lands, run `make review` once at the end of substantial code changes, just before opening or handing over a PR; do not run it after intermediate edits because each review costs Bedrock money.
 - Copy binary artifacts (screenshots, images, PDFs) directly into the project's Files folder with cp instead of base64-uploading them through MCP, which wastes tokens.
+- Find the Factorio game client in its Steam installation at /Users/abuie/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app (and user data at /Users/abuie/Library/Application Support/factorio) before searching other locations.
+- Use Main/KUB-43/factorio-demo-capture.md for the known-good Steam Factorio launch/capture flow and macOS Vision OCR: crop labels, upscale 300%, greyscale, threshold to 1-bit at 35%; keep colour screenshots as evidence.
