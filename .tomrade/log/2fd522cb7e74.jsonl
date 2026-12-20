@@ -394,3 +394,4 @@
 {"id":"2fd522cb7e74:393","at":1797799631002,"by":"sync:git","entity":"item","entityId":"afb5948b-f46e-4fba-9264-83ea2fba42ae","op":"update","base":3,"patch":{"status":"verifying","updatedAt":1797799631002,"updatedBy":"sync:git","version":4}}
 {"id":"2fd522cb7e74:394","at":1797799737700,"by":"sync:git","entity":"item","entityId":"97bbcc25-6c1d-45c8-bc25-bc43f9497652","op":"update","base":4,"patch":{"status":"done","updatedAt":1797799737700,"version":5}}
 {"id":"2fd522cb7e74:395","at":1797799765764,"by":"human","entity":"item","entityId":"afb5948b-f46e-4fba-9264-83ea2fba42ae","op":"update","base":4,"patch":{"status":"doing","updatedAt":1797799765764,"updatedBy":"human","version":5}}
+{"id":"2fd522cb7e74:396","at":1797799850856,"by":"sync:git","entity":"item","entityId":"afb5948b-f46e-4fba-9264-83ea2fba42ae","op":"update","base":5,"patch":{"status":"verifying","updatedAt":1797799850856,"updatedBy":"sync:git","version":6}}
