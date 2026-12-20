@@ -1,0 +1,1 @@
+- After KUB-140 lands, run `make review` once at the end of substantial code changes, just before opening or handing over a PR; do not run it after intermediate edits because each review costs Bedrock money.
