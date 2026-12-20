@@ -90,7 +90,7 @@ This is an agent-driven scripted demo of a **real** client, not a human-witnesse
 
 ## 3. Artifact audit
 
-- `PROTOCOL.md`: generated from `bridge/internal/protocol`; regeneration at the verified commit left the file unchanged. Delivered file ID `c1813f79-d34a-4c13-8bdb-7bb6c7981803`, version `f8d0dacd8d69cfdef475620c7a37a09567259160`.
+- `PROTOCOL.md`: generated from `bridge/internal/protocol`; regeneration at the verified commit left the file unchanged, and the delivered file is byte-identical to that regenerated source. Delivered file ID `c1813f79-d34a-4c13-8bdb-7bb6c7981803`, version `a950eb3bb4964641c23b41d7b58638f2469f9ff9`.
 - `prototypes/README.md`: catalog index; file ID `5fc23490-7ad7-4800-b404-4d9706737ddd`, version `9731ffb420b5bf55036fcaaa1f783a6094600d0b`.
 - Prototype screenshots: `overview.png`, `district.png`, `node.png`, `workload.png`, `logistics.png`, `badges.png` in the same folder. Their bytes match the committed KUB-36 catalog.
 - Fixture and demo evidence: the files named above, copied into project Files and linked by immutable file/version IDs where supported.
