@@ -1,0 +1,27 @@
+# Auto run, 2026-12-20
+
+1 to review · 1 merged · 0 need you · 0 failed · 9 not started · 33 min · no cost reported
+
+## Review in this order
+
+1. KUB-43 M1 gate: three-district fixture demo and sign-off
+
+## Not started
+
+- KUB-44 Add informers for core workload kinds: Waits for KUB-43 to be merged
+- KUB-45 Build resource model with owner chains and pod-to-node: Waits for KUB-43 to be merged
+- KUB-46 Implement deterministic layout engine with property tests: Waits for KUB-43 to be merged
+- KUB-47 Persist layout and rebuild it from /kt-dump: Waits for KUB-43 to be merged
+- KUB-48 Render model and layout into a desired world: Waits for KUB-43 to be merged
+- KUB-49 Map pod phases to appearance and rollout tinting: Waits for KUB-43 to be merged
+- KUB-50 Implement world reconciler with debounce and resync: Waits for KUB-43 to be merged
+- KUB-51 Set up kind e2e harness and live read-only scenarios: Waits for KUB-43 to be merged
+- KUB-52 M2 gate: watch a rollout and sign off: Waits for KUB-51
+
+## Ticket by ticket
+
+### KUB-43 M1 gate: three-district fixture demo and sign-off
+Not judged: read from git only.
+
+### KUB-34 M0 gate: client demo on empty lab surface and sign-off
+Not judged: read from git only.
