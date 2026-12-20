@@ -25,11 +25,11 @@ Record the second person's own words. Do not fill these from the fixture or this
 
 3. **Where is a pod? How is it different from the larger node or service structures?**
 
-   Answer: it's a smelter 
+   Answer: it's a smelter near a node inside a district
 
 4. **Does the whole fixture look like a factory? Which parts make it read that way?**
 
-   Answer:
+   Answer: 
 
 5. **What is ambiguous or unreadable?**
 
