@@ -1,3 +1,0 @@
-kubetorio bridge 0.0.0-dev: mod kubetorio 0.0.1, protocol 1.0
-observing context kind-e2e; polling /kt-poll every 250ms
-{"event":"player.join","player":"ab2525"}
