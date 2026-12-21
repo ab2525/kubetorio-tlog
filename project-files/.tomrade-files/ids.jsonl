@@ -47,3 +47,12 @@
 {"id":"3a80a025-4b44-4bfe-8429-b9fbd64cb9f3","path":"Main/KUB-52/m2-rollout-during-dump.json","at":1797813207861}
 {"id":"19c004fd-c506-4d07-ac11-cb574b5de4c3","path":"Main/KUB-52/m2-rollout-during.png","at":1797813207861}
 {"id":"88360fae-38d5-4eaa-97d9-20c6d57e66ad","path":"Main/KUB-52/m2-rollout-filmstrip.png","at":1797813210029}
+{"id":"a91bc44a-cada-4eed-8a2e-9983edd21db2","path":"Main/M2-automated-verification.log","at":1797813357635}
+{"id":"07919ce2-7062-4582-8b49-818bad2795a2","path":"Main/M2-demo-runbook.md","at":1797813359200}
+{"id":"0e85d242-243e-4213-9892-1744b90dc58f","path":"Main/M2-real-client-logs.log","at":1797813358052}
+{"id":"b662a8ca-e51a-4c50-9ec3-8492ba8fc539","path":"Main/M2-rollout-oracle-evidence.json","at":1797813358521}
+{"id":"35bc0ec4-062d-4e11-8c82-04fd9fdac5b8","path":"Main/demo/m2-capture-closeups.sh","at":1797813361126}
+{"id":"43355044-7ac7-4b2c-ae7c-6577017c0653","path":"Main/demo/m2-capture-rollout.sh","at":1797813360540}
+{"id":"1bb56dd9-685d-4d6c-9a64-fd70727ef6f1","path":"Main/demo/m2-capture-video.sh","at":1797813361714}
+{"id":"017eecb2-9017-4d45-9a53-ea2a5b48fbf8","path":"Main/demo/m2-demo-setup.sh","at":1797813359862}
+{"id":"1dd8740b-9561-43df-8d6c-6880193ac603","path":"Main/spec-4.2-mapping-M2-as-built.md","at":1797813357117}

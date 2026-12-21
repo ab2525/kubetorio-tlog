@@ -1,0 +1,435 @@
+KUB-52 M2 gate: automated verification
+Repository: https://github.com/ab2525/kubetorio
+Verified M2 head: dcbba7ae5bbca116604a8999b26f272fe789e2d71bb16a15979f9bc367a8ad72
+Run date: 2026-12-21 (local macOS run)
+
+=== make build, make test, make lint, and layout property tests ===
+### make build
+cd bridge && go build -o bin/kubetorio ./cmd/kubetorio
+### make test
+cd bridge && go test ./...
+?   	github.com/ab2525/kubetorio/bridge/internal/protocol/cmd/protodoc	[no test files]
+ok  	github.com/ab2525/kubetorio/bridge/cmd/kubetorio	6.621s
+ok  	github.com/ab2525/kubetorio/bridge/internal/fixture	2.537s
+ok  	github.com/ab2525/kubetorio/bridge/internal/headless	3.268s
+ok  	github.com/ab2525/kubetorio/bridge/internal/kube	7.478s
+ok  	github.com/ab2525/kubetorio/bridge/internal/layout	8.255s
+ok  	github.com/ab2525/kubetorio/bridge/internal/model	4.679s
+ok  	github.com/ab2525/kubetorio/bridge/internal/oracle	4.536s
+ok  	github.com/ab2525/kubetorio/bridge/internal/poller	4.657s
+ok  	github.com/ab2525/kubetorio/bridge/internal/protocol	4.719s
+ok  	github.com/ab2525/kubetorio/bridge/internal/rcon	15.003s
+ok  	github.com/ab2525/kubetorio/bridge/internal/render	4.451s
+ok  	github.com/ab2525/kubetorio/bridge/internal/world	4.635s
+### make lint
+cd bridge && go vet ./...
+cd test/e2e && go vet ./...
+### layout tests
+=== RUN   TestDefaultConfigMatchesSpec
+--- PASS: TestDefaultConfigMatchesSpec (0.00s)
+=== RUN   TestPlotCapacities
+--- PASS: TestPlotCapacities (0.00s)
+=== RUN   TestPlotClassUsesTwoTimesHeadroom
+--- PASS: TestPlotClassUsesTwoTimesHeadroom (0.00s)
+=== RUN   TestConfigValidation
+--- PASS: TestConfigValidation (0.00s)
+=== RUN   TestGeographyMatchesSpec41
+--- PASS: TestGeographyMatchesSpec41 (0.00s)
+=== RUN   TestGeographyRegionsDoNotOverlap
+--- PASS: TestGeographyRegionsDoNotOverlap (0.00s)
+=== RUN   TestWorkedExampleSDistrictHolds72Pods
+--- PASS: TestWorkedExampleSDistrictHolds72Pods (0.00s)
+=== RUN   TestWorkloadRowsAreStableAndFreedRowsReused
+--- PASS: TestWorkloadRowsAreStableAndFreedRowsReused (0.00s)
+=== RUN   TestPodsUseLowestFreeSlotAndReuseFreedSlots
+--- PASS: TestPodsUseLowestFreeSlotAndReuseFreedSlots (0.00s)
+=== RUN   TestStatefulSetSlotsFollowOrdinal
+--- PASS: TestStatefulSetSlotsFollowOrdinal (0.00s)
+=== RUN   TestDaemonSetSlotsFollowNode
+--- PASS: TestDaemonSetSlotsFollowNode (0.00s)
+=== RUN   TestLoosePodsRow
+--- PASS: TestLoosePodsRow (0.00s)
+=== RUN   TestNodesGroupedByPool
+--- PASS: TestNodesGroupedByPool (0.00s)
+=== RUN   TestNamespaceAfterPodReclassifiesDistrict
+--- PASS: TestNamespaceAfterPodReclassifiesDistrict (0.00s)
+=== RUN   TestPlotClassChosenAtFirstSight
+--- PASS: TestPlotClassChosenAtFirstSight (0.00s)
+=== RUN   TestShelfPackingIsFirstSeenAndStable
+--- PASS: TestShelfPackingIsFirstSeenAndStable (0.00s)
+=== RUN   TestOverflowReindexesStatefulSetOrdinals
+kubetorio-layout 2026/12/20 19:34:32 layout: overflow namespace=ns plot=S->M reason="workload needs another row"
+--- PASS: TestOverflowReindexesStatefulSetOrdinals (0.00s)
+=== RUN   TestOverflowMigrationLoggedAnnouncedAndRateLimited
+--- PASS: TestOverflowMigrationLoggedAnnouncedAndRateLimited (0.00s)
+=== RUN   TestStoreRestartPreservesLayout
+kubetorio-layout 2026/12/20 19:34:32 layout: overflow namespace=alpha plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:32 layout: overflow namespace=alpha plot=M->L reason="workload needs another row"
+--- PASS: TestStoreRestartPreservesLayout (0.07s)
+=== RUN   TestStorePreservesExplicitEmptyConfigSlices
+--- PASS: TestStorePreservesExplicitEmptyConfigSlices (0.04s)
+=== RUN   TestConcurrentSavesKeepLatestLayout
+--- PASS: TestConcurrentSavesKeepLatestLayout (1.41s)
+=== RUN   TestStoreRejectsConfigMismatch
+--- PASS: TestStoreRejectsConfigMismatch (0.09s)
+=== RUN   TestColdStartsProduceIdenticalLayouts
+kubetorio-layout 2026/12/20 19:34:33 layout: overflow namespace=alpha plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:33 layout: overflow namespace=beta plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:33 layout: overflow namespace=gamma plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:33 layout: overflow namespace=alpha plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:33 layout: overflow namespace=beta plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:33 layout: overflow namespace=gamma plot=S->M reason="workload needs a row"
+--- PASS: TestColdStartsProduceIdenticalLayouts (0.06s)
+=== RUN   TestPlacePodSameUIDDoesNotAdvanceFirstSeenOrder
+--- PASS: TestPlacePodSameUIDDoesNotAdvanceFirstSeenOrder (0.00s)
+=== RUN   TestPropertyNoOverlap
+=== RUN   TestPropertyNoOverlap/seed-0
+=== RUN   TestPropertyNoOverlap/seed-1
+=== RUN   TestPropertyNoOverlap/seed-2
+=== RUN   TestPropertyNoOverlap/seed-3
+=== RUN   TestPropertyNoOverlap/seed-4
+=== RUN   TestPropertyNoOverlap/seed-5
+=== RUN   TestPropertyNoOverlap/seed-6
+=== RUN   TestPropertyNoOverlap/seed-7
+=== RUN   TestPropertyNoOverlap/seed-8
+=== RUN   TestPropertyNoOverlap/seed-9
+=== RUN   TestPropertyNoOverlap/seed-10
+=== RUN   TestPropertyNoOverlap/seed-11
+=== RUN   TestPropertyNoOverlap/seed-12
+=== RUN   TestPropertyNoOverlap/seed-13
+=== RUN   TestPropertyNoOverlap/seed-14
+=== RUN   TestPropertyNoOverlap/seed-15
+=== RUN   TestPropertyNoOverlap/seed-16
+=== RUN   TestPropertyNoOverlap/seed-17
+=== RUN   TestPropertyNoOverlap/seed-18
+=== RUN   TestPropertyNoOverlap/seed-19
+=== RUN   TestPropertyNoOverlap/seed-20
+=== RUN   TestPropertyNoOverlap/seed-21
+=== RUN   TestPropertyNoOverlap/seed-22
+=== RUN   TestPropertyNoOverlap/seed-23
+=== RUN   TestPropertyNoOverlap/seed-24
+--- PASS: TestPropertyNoOverlap (0.45s)
+    --- PASS: TestPropertyNoOverlap/seed-0 (0.05s)
+    --- PASS: TestPropertyNoOverlap/seed-1 (0.01s)
+    --- PASS: TestPropertyNoOverlap/seed-2 (0.01s)
+    --- PASS: TestPropertyNoOverlap/seed-3 (0.00s)
+    --- PASS: TestPropertyNoOverlap/seed-4 (0.06s)
+    --- PASS: TestPropertyNoOverlap/seed-5 (0.01s)
+    --- PASS: TestPropertyNoOverlap/seed-6 (0.00s)
+    --- PASS: TestPropertyNoOverlap/seed-7 (0.02s)
+    --- PASS: TestPropertyNoOverlap/seed-8 (0.00s)
+    --- PASS: TestPropertyNoOverlap/seed-9 (0.00s)
+    --- PASS: TestPropertyNoOverlap/seed-10 (0.01s)
+    --- PASS: TestPropertyNoOverlap/seed-11 (0.01s)
+    --- PASS: TestPropertyNoOverlap/seed-12 (0.01s)
+    --- PASS: TestPropertyNoOverlap/seed-13 (0.01s)
+    --- PASS: TestPropertyNoOverlap/seed-14 (0.01s)
+    --- PASS: TestPropertyNoOverlap/seed-15 (0.02s)
+    --- PASS: TestPropertyNoOverlap/seed-16 (0.02s)
+    --- PASS: TestPropertyNoOverlap/seed-17 (0.01s)
+    --- PASS: TestPropertyNoOverlap/seed-18 (0.00s)
+    --- PASS: TestPropertyNoOverlap/seed-19 (0.00s)
+    --- PASS: TestPropertyNoOverlap/seed-20 (0.00s)
+    --- PASS: TestPropertyNoOverlap/seed-21 (0.04s)
+    --- PASS: TestPropertyNoOverlap/seed-22 (0.12s)
+    --- PASS: TestPropertyNoOverlap/seed-23 (0.01s)
+    --- PASS: TestPropertyNoOverlap/seed-24 (0.02s)
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-0
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-1
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-2
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-3
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-4
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-5
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-6
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-7
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-8
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-9
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-10
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-11
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-12
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-13
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-14
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-15
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-16
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-17
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-18
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-19
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-20
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-21
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-22
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-23
+=== RUN   TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-24
+--- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget (0.52s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-0 (0.01s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-1 (0.01s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-2 (0.02s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-3 (0.05s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-4 (0.03s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-5 (0.01s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-6 (0.00s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-7 (0.00s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-8 (0.01s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-9 (0.02s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-10 (0.06s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-11 (0.09s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-12 (0.04s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-13 (0.02s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-14 (0.03s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-15 (0.01s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-16 (0.01s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-17 (0.00s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-18 (0.01s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-19 (0.00s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-20 (0.01s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-21 (0.00s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-22 (0.01s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-23 (0.01s)
+    --- PASS: TestPropertyStabilityCreateDeleteMovesOnlyTarget/seed-24 (0.06s)
+=== RUN   TestPropertyOverflowNoOverlap
+=== RUN   TestPropertyOverflowNoOverlap/seed-0
+kubetorio-layout 2026/12/20 19:34:34 layout: overflow namespace=ns-a plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:34 layout: overflow namespace=ns-c plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:34 layout: overflow namespace=ns-b plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:34 layout: overflow namespace=ns-d plot=S->M reason="workload needs a row"
+=== RUN   TestPropertyOverflowNoOverlap/seed-1
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-a plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-d plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-c plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-b plot=S->M reason="workload needs a row"
+=== RUN   TestPropertyOverflowNoOverlap/seed-2
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-b plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-d plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-c plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-a plot=S->M reason="workload needs a row"
+=== RUN   TestPropertyOverflowNoOverlap/seed-3
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-a plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-b plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-d plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-c plot=S->M reason="workload needs a row"
+=== RUN   TestPropertyOverflowNoOverlap/seed-4
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-b plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-d plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-c plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-a plot=S->M reason="workload needs a row"
+=== RUN   TestPropertyOverflowNoOverlap/seed-5
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-a plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-b plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-d plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-c plot=S->M reason="workload needs a row"
+=== RUN   TestPropertyOverflowNoOverlap/seed-6
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-b plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-d plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-a plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-c plot=S->M reason="workload needs a row"
+=== RUN   TestPropertyOverflowNoOverlap/seed-7
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-a plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-b plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-d plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-c plot=S->M reason="workload needs a row"
+=== RUN   TestPropertyOverflowNoOverlap/seed-8
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-c plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-b plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-a plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-d plot=S->M reason="workload needs a row"
+=== RUN   TestPropertyOverflowNoOverlap/seed-9
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-a plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-d plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-b plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=ns-c plot=S->M reason="workload needs a row"
+--- PASS: TestPropertyOverflowNoOverlap (0.17s)
+    --- PASS: TestPropertyOverflowNoOverlap/seed-0 (0.02s)
+    --- PASS: TestPropertyOverflowNoOverlap/seed-1 (0.05s)
+    --- PASS: TestPropertyOverflowNoOverlap/seed-2 (0.03s)
+    --- PASS: TestPropertyOverflowNoOverlap/seed-3 (0.01s)
+    --- PASS: TestPropertyOverflowNoOverlap/seed-4 (0.01s)
+    --- PASS: TestPropertyOverflowNoOverlap/seed-5 (0.01s)
+    --- PASS: TestPropertyOverflowNoOverlap/seed-6 (0.01s)
+    --- PASS: TestPropertyOverflowNoOverlap/seed-7 (0.01s)
+    --- PASS: TestPropertyOverflowNoOverlap/seed-8 (0.01s)
+    --- PASS: TestPropertyOverflowNoOverlap/seed-9 (0.01s)
+=== RUN   TestPropertyDeterministicEventReplay
+=== RUN   TestPropertyDeterministicEventReplay/seed-0
+=== RUN   TestPropertyDeterministicEventReplay/seed-1
+=== RUN   TestPropertyDeterministicEventReplay/seed-2
+=== RUN   TestPropertyDeterministicEventReplay/seed-3
+=== RUN   TestPropertyDeterministicEventReplay/seed-4
+=== RUN   TestPropertyDeterministicEventReplay/seed-5
+=== RUN   TestPropertyDeterministicEventReplay/seed-6
+=== RUN   TestPropertyDeterministicEventReplay/seed-7
+=== RUN   TestPropertyDeterministicEventReplay/seed-8
+=== RUN   TestPropertyDeterministicEventReplay/seed-9
+=== RUN   TestPropertyDeterministicEventReplay/seed-10
+=== RUN   TestPropertyDeterministicEventReplay/seed-11
+=== RUN   TestPropertyDeterministicEventReplay/seed-12
+=== RUN   TestPropertyDeterministicEventReplay/seed-13
+=== RUN   TestPropertyDeterministicEventReplay/seed-14
+=== RUN   TestPropertyDeterministicEventReplay/seed-15
+=== RUN   TestPropertyDeterministicEventReplay/seed-16
+=== RUN   TestPropertyDeterministicEventReplay/seed-17
+=== RUN   TestPropertyDeterministicEventReplay/seed-18
+=== RUN   TestPropertyDeterministicEventReplay/seed-19
+--- PASS: TestPropertyDeterministicEventReplay (0.03s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-0 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-1 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-2 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-3 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-4 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-5 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-6 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-7 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-8 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-9 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-10 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-11 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-12 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-13 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-14 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-15 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-16 (0.02s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-17 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-18 (0.00s)
+    --- PASS: TestPropertyDeterministicEventReplay/seed-19 (0.01s)
+=== RUN   TestPropertyColdStartDeterministic
+--- PASS: TestPropertyColdStartDeterministic (0.00s)
+=== RUN   TestLostStoreRebuildsFromDumpWithoutMoving
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=alpha plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=alpha plot=M->L reason="workload needs another row"
+--- PASS: TestLostStoreRebuildsFromDumpWithoutMoving (0.07s)
+=== RUN   TestRebuildFromDumpUsesZoneLabelForUIDZoneIDs
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=alpha plot=S->M reason="workload needs a row"
+kubetorio-layout 2026/12/20 19:34:35 layout: overflow namespace=alpha plot=M->L reason="workload needs another row"
+--- PASS: TestRebuildFromDumpUsesZoneLabelForUIDZoneIDs (0.01s)
+=== RUN   TestRebuildFromDumpInfersIdentityWithoutTags
+--- PASS: TestRebuildFromDumpInfersIdentityWithoutTags (0.00s)
+=== RUN   TestRebuildPreservesUnseenNamespaceForReclassify
+--- PASS: TestRebuildPreservesUnseenNamespaceForReclassify (0.00s)
+=== RUN   TestRebuildInfersDaemonNodeFromWorkloadRow
+--- PASS: TestRebuildInfersDaemonNodeFromWorkloadRow (0.00s)
+=== RUN   TestRebuildFromDumpHandlesEmptyWorld
+--- PASS: TestRebuildFromDumpHandlesEmptyWorld (0.00s)
+PASS
+ok  	github.com/ab2525/kubetorio/bridge/internal/layout	3.311s
+
+=== make e2e-live FACTORIO_IMAGE=kubetorio-factorio:gate ===
+rm -f dist/kubetorio_0.0.1.zip
+cd mod && zip -qr ../dist/kubetorio_0.0.1.zip kubetorio -x '*.DS_Store'
+dist/kubetorio_0.0.1.zip
+docker build --platform linux/amd64 -t kubetorio-factorio:gate -f deploy/compose/Dockerfile.factorio .
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.factorio
+#1 transferring dockerfile: 1.04kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 67B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#5 resolve docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#5 resolve docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 213B done
+#4 DONE 0.0s
+
+#6 [5/7] COPY deploy/compose/server-settings.json /opt/factorio/server-settings.json
+#6 CACHED
+
+#7 [6/7] COPY deploy/compose/entrypoint.sh /opt/factorio/entrypoint.sh
+#7 CACHED
+
+#8 [2/7] RUN apt-get update  && apt-get install -y --no-install-recommends ca-certificates curl jq xz-utils  && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [3/7] RUN curl -fsSL -o /tmp/factorio-headless.tar.xz       "https://factorio.com/get-download/2.1.25/headless/linux64"  && echo "78da2f5aa99e9e0af7586d6bf82c04aae91165d53036720dabb26e855688f3ae  /tmp/factorio-headless.tar.xz" | sha256sum -c -  && tar -xJf /tmp/factorio-headless.tar.xz -C /opt  && rm /tmp/factorio-headless.tar.xz  && mkdir -p /opt/factorio/mods /opt/factorio/saves
+#9 CACHED
+
+#10 [4/7] COPY deploy/compose/mod-list.json /opt/factorio/mods/mod-list.json
+#10 CACHED
+
+#11 [7/7] RUN chmod +x /opt/factorio/entrypoint.sh
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:ba04f6b3341d98b9d46eb86b3be6e67e7eafc75c776aae01d839978651e07fb1 done
+#12 exporting config sha256:3f9db1585da448d1912939587d7c75a583d48094282e372c40c98f12bcb67996 done
+#12 exporting attestation manifest sha256:81ac85d3a32041aa3c253b8af9a528b49bc178b6ffa71fb6ee87d06671419b66 0.0s done
+#12 exporting manifest list sha256:5f61b9a5f368ed1b63af606c85954e1a7a62815b3354dcc81f8ca916fe715bf8 0.0s done
+#12 naming to docker.io/library/kubetorio-factorio:gate done
+#12 DONE 0.1s
+cd bridge && GOOS=linux GOARCH=amd64 go build -o ../dist/kubetorio-linux-amd64 ./cmd/kubetorio
+cd test/e2e && KUBETORIO_E2E=1 \
+		KUBETORIO_FACTORIO_IMAGE="kubetorio-factorio:gate" \
+		KUBETORIO_MOD_ZIP="/Users/abuie/Library/Application Support/Tomrade/Cache/general-work/29b0efdf2241f3912016178388d7e11533fb463ad5bb7799e3eab55d484b9194/kubetorio/dist/kubetorio_0.0.1.zip" \
+		KUBETORIO_E2E_BRIDGE_BINARY="/Users/abuie/Library/Application Support/Tomrade/Cache/general-work/29b0efdf2241f3912016178388d7e11533fb463ad5bb7799e3eab55d484b9194/kubetorio/dist/kubetorio-linux-amd64" \
+		KUBETORIO_KIND_NODE_IMAGE="kindest/node:v1.31.0" \
+		go test -count=1 -v -timeout 25m -run 'TestLiveReadOnly' ./...
+=== RUN   TestLiveReadOnly
+    scenarios_test.go:30: creating kind cluster kubetorio-e2e-48053 with kindest/node:v1.31.0
+    scenarios_test.go:30: kind cluster ready in 39s
+    scenarios_test.go:30: waiting for kind nodes
+    scenarios_test.go:30: kind nodes ready in 4s
+    scenarios_test.go:30: scenario images loaded in 8s
+    scenarios_test.go:30: starting compose stack kubetorio-e2e-48053
+    scenarios_test.go:30: compose up in 1s
+    scenarios_test.go:30: RCON ready in 4s
+    scenarios_test.go:30: initial world rendered in 1s
+=== RUN   TestLiveReadOnly/scale
+    scenarios_test.go:73: scale to 4: cluster event to world 16ms (kubectl to world 185ms)
+    scenarios_test.go:73: scale to 2: cluster event to world 14ms (kubectl to world 149ms)
+    scenarios_test.go:73: scale to 5: cluster event to world 41ms (kubectl to world 437ms)
+    scenarios_test.go:73: scale to 2: cluster event to world 137ms (kubectl to world 265ms)
+    scenarios_test.go:80: scale latency p95 41ms (budget 2s)
+=== RUN   TestLiveReadOnly/delete-pod
+    scenarios_test.go:136: replacement pod/4a2d9b0b-edfb-4ed7-ae59-0b4870a33a6f rendered in 213ms at {113.5 39.5} (victim was at {113.5 39.5})
+    scenarios_test.go:145: replacement reused the victim's freed slot
+=== RUN   TestLiveReadOnly/rolling-update
+    scenarios_test.go:153: resetting workload to 3 replicas
+    scenarios_test.go:155: waiting for initial rollout
+    scenarios_test.go:158: initial rollout ready
+    scenarios_test.go:171: image updated; waiting for old and new revisions to coexist
+    scenarios_test.go:192: observed old and new revisions side by side
+    scenarios_test.go:202: rollout still in progress: web-5fcf9b5cf8-wcdmz[running badges=[]], web-68d75fc8cf-drc8j[running badges=[new-revision]], web-68d75fc8cf-gdqdr[running badges=[new-revision]], web-68d75fc8cf-xr46l[running badges=[not-ready new-revision]]
+    scenarios_test.go:204: kubernetes pods:
+        NAME                   READY   STATUS    RESTARTS   AGE   IP            NODE                         NOMINATED NODE   READINESS GATES
+        web-5fcf9b5cf8-wcdmz   1/1     Running   0          22s   10.244.1.14   kubetorio-e2e-48053-worker   <none>           <none>
+        web-68d75fc8cf-drc8j   1/1     Running   0          9s    10.244.1.16   kubetorio-e2e-48053-worker   <none>           <none>
+        web-68d75fc8cf-gdqdr   1/1     Running   0          16s   10.244.1.15   kubetorio-e2e-48053-worker   <none>           <none>
+        web-68d75fc8cf-xr46l   0/1     Running   0          3s    10.244.1.17   kubetorio-e2e-48053-worker   <none>           <none>
+=== RUN   TestLiveReadOnly/restart-bridge
+    scenarios_test.go:236: resetting workload
+    scenarios_test.go:240: baseline captured
+    scenarios_test.go:249: bridge restarted
+=== RUN   TestLiveReadOnly/save-restart
+    scenarios_test.go:271: resetting workload
+    scenarios_test.go:275: baseline captured
+    scenarios_test.go:284: save deleted and stack restarted
+=== RUN   TestLiveReadOnly/layout-store-rebuild
+    scenarios_test.go:299: resetting workload
+    scenarios_test.go:303: baseline captured
+    scenarios_test.go:312: layout store deleted and stack restarted
+=== RUN   TestLiveReadOnly/cold-starts-identical
+    scenarios_test.go:338: resetting workload
+    scenarios_test.go:341: baseline captured
+    scenarios_test.go:344: first cold start
+    scenarios_test.go:353: second cold start
+--- PASS: TestLiveReadOnly (163.98s)
+    --- PASS: TestLiveReadOnly/scale (2.37s)
+    --- PASS: TestLiveReadOnly/delete-pod (6.42s)
+    --- PASS: TestLiveReadOnly/rolling-update (31.28s)
+    --- PASS: TestLiveReadOnly/restart-bridge (12.35s)
+    --- PASS: TestLiveReadOnly/save-restart (14.94s)
+    --- PASS: TestLiveReadOnly/layout-store-rebuild (12.43s)
+    --- PASS: TestLiveReadOnly/cold-starts-identical (24.44s)
+PASS
+ok  	github.com/ab2525/kubetorio/bridge/e2e	164.622s
