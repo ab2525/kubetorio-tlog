@@ -45,7 +45,7 @@ Each kubecontext is its own Factorio surface. A lobby surface has one teleport p
 
 These are invariants. A change that violates one needs a decision record.
 
-1. **The cluster is the source of truth.** The world is a projection. Nothing in the save file is authoritative. Deleting the save and restarting must reproduce the same world.
+1. **The cluster is the source of truth. The world is a projection.** Nothing in the save file is authoritative. Deleting the save and restarting must reproduce the same world.
 2. **Player actions are intents, not mutations.** Mining a machine does not delete a pod. It files an intent. The bridge decides, calls the API, and the watch stream is what removes the machine.
 3. **Thin mod, fat bridge.** The mod draws what it is told and reports what players do. Mapping, layout, policy, and all Kubernetes logic live in the bridge, where they can be unit tested without Factorio.
 4. **The bridge is a controller.** It computes a desired world from cluster state, compares it with the observed world, and emits the difference. Same reconcile pattern as everything else in Kubernetes, with a Factorio save as the target system.
@@ -448,7 +448,7 @@ This tool gives a video game write access to a cluster. The controls below are p
 
 **Network.** RCON binds to loopback or the pod-local interface and is never exposed. The game port is reachable only from a trusted network. The server is not listed publicly, has a password, and uses an allowlist.
 
-**Audit.** One JSONL record per intent: time, player, mapped identity, context, action, policy decision, API result. Denials are logged too.
+**Audit.** One JSONL record per intent: time, player, mapped identity, context, action, targets, policy decision, API result. Denials are logged too.
 
 **Rollout order.** Develop against kind. The first real cluster is a non-production one in `observe`, then `dryrun`, then `operate` on an allowlisted sandbox namespace.
 
@@ -526,9 +526,9 @@ Milestones M0 to M6 make up V1, M7 to M9 V2, M10 to M12 V3, M13 to M15 V4. Each 
 | S1 | RCON round trip: register a command, call it, get a reply with `rcon.print`. What is the largest command and largest reply that survive? How many commands per second before the server falls behind? | Sets chunk size and throughput for the whole protocol |
 | S2 | With a real client connected, do RCON-driven Lua changes replicate with no desync? | The transport design assumes yes |
 | S3 | Does `helpers.decode_string` accept what Go's zlib plus base64 produces, or does it expect raw deflate? | Encoding of every payload |
-| S4 | Pod prototype: animated assembling machine with a void energy source, or `simple-entity-with-owner` with variations? Measure UPS at 5,000 of each. |
-| S5 | Create two surfaces with lab tiles and always-day; teleport a player between them; confirm the map view switches. Confirm the chunk generation and charting rule in 7.2 and time it for an XL plot. Check whether 2.0's remote view can look at another context's surface without teleporting, and whether we want that. | Context model, and render cost of large districts |
-| S6 | Can a client join without the mod on the portal? What does the mod-sync prompt do for a private mod? | Developer and user onboarding |
+| S4 | Pod prototype: animated assembling machine with a void energy source, or `simple-entity-with-owner` with variations? Measure UPS at 5,000 of each. | Look and scale of the main entity |
+| S5 | Create two surfaces with lab tiles and always-day; teleport a player between them; confirm the map view switches. Confirm the chunk generation and charting rule in 7.2 and time it for an XL plot. Check whether 2.0's remote view lets a player look at another context's surface without teleporting, and whether we want that. | Context model, and render cost of large districts |
+| S6 | Can a client join without the mod on the portal? What does the mod-sync prompt do with a private mod? | Developer and user onboarding |
 | S7 | Does the server process RCON commands while auto-paused with no players? | Whether the world goes stale when empty |
 | S8 | Do mined-entity events fire for `kt-*` prototypes with no mining result, and can the entity be replaced in the same tick? | The whole destroy path |
 | S9 | Is game state really delivered to all peers (section 9, read visibility)? | Security posture |
@@ -592,8 +592,8 @@ Milestones M0 to M6 make up V1, M7 to M9 V2, M10 to M12 V3, M13 to M15 V4. Each 
 **Scope.** Intent pipeline and lifecycle (6.5). Policy engine. Identity map and impersonation. Permission groups. Modes `observe`, `dryrun`, `operate`. Confirm dialog and typed confirmation. Kill switch. Audit log. Default destroy scope is Pod only; other kinds exist but are off.
 
 **Gate.**
-- Automated e2e: mine a pod in `operate`, the pod is deleted and the replacement renders. Same in `dryrun`, nothing is deleted, a "would have deleted" result and the entity is restored. Mine in a protected namespace, denied with a reason. A viewer cannot mine (permission group), and a viewer intent forced through the test command is denied by the bridge. Mine as a user whose RBAC forbids it, the API's 403 is shown. Exceed the rate limit, denied. Freeze, all intents refused. Every case has an audit record. The cluster audit log (kind started with an audit policy) shows the impersonated user, not the bridge.
-- Negative test: with the observe RBAC manifest applied, a forced intent cannot succeed even if policy is bypassed in code.
+- Automated e2e: mine a pod in `operate`, the pod is deleted and the replacement renders. Same in `dryrun`, nothing is deleted and the entity is restored. Mine in a protected namespace, denied with a reason. A viewer cannot mine (permission group), and a viewer intent forced through the test command is denied by the bridge. Mine as a user whose RBAC forbids it, the API's 403 is shown. Exceed the rate limit, denied. Freeze, all intents refused. Every case above has an audit record. The cluster audit log (kind started with an audit policy) shows the impersonated user, not the bridge.
+- Negative test: with the `observe` RBAC manifest applied, a forced intent cannot succeed even if policy is bypassed in code.
 - Demo: kill a pod with the mining tool and watch the ReplicaSet rebuild it. Try to deconstruct `kube-system` and get refused.
 - Artifacts: `RUNBOOK.md` with kill switch and recovery; threat model one-pager; RBAC manifests.
 
@@ -633,7 +633,7 @@ V2 writes use server-side apply with field manager `kubetorio`, label `app.kuber
 **Scope.** Deploy button per district applies valid drafts in dependency order. Placing a service hub next to a workload header binds its selector. Export a district as YAML. Blueprints: capturing a district stores each entity's manifest in blueprint tags, and pasting it in another district or another context creates drafts there (**VERIFY** blueprint tag support for script-created entities).
 
 **Gate.**
-- Automated e2e: draft a Deployment plus NodePort Service, deploy, and an HTTP request to the node port succeeds. Blueprint a district in context A, paste it in context B, deploy, same result. Edit scope `managed-only` refuses to touch a hand-made Deployment.
+- Automated e2e: draft a Deployment plus NodePort Service, deploy, and an HTTP request to the node port succeeds. Blueprint a district in context A, paste in context B, deploy, same result. Edit scope `managed-only` refuses to touch a hand-made Deployment.
 - Demo: build and expose a web app without leaving the game, then copy it to a second cluster with a blueprint.
 - Artifacts: v2.0.0, build guide.
 
@@ -644,7 +644,7 @@ V2 writes use server-side apply with field manager `kubetorio`, label `app.kuber
 **Scope.** Dynamic informer for `argoproj.io` Applications. Each Application becomes a named overlay around its resources using the resource list in the Application status (**VERIFY** field names against the installed Argo CD version). Sync and health badges. Resources that are in Git but missing from the cluster render as ghosts, laid out like real objects under a synthetic key (6.2) so the real entity takes over the same slot when it arrives. A missing workload renders as its header only, since its pods do not exist yet. Drifted resources get a marker. Managed resources are tagged with their Application.
 
 **Gate.**
-- Automated e2e with Argo CD installed in kind: create an Application, the zone appears. Push a commit adding a resource, with auto-sync off, a ghost appears. Edit a live resource by hand, the drift marker appears.
+- Automated e2e with Argo CD installed in kind: create an Application, the zone appears. Push a commit adding a resource with auto-sync off, a ghost appears. Edit a live resource by hand, the drift marker appears.
 - Demo: see at a glance which parts of the factory are GitOps-managed and which are out of sync.
 
 #### M11. Sync, refresh, rollback, and guards
@@ -660,8 +660,8 @@ V2 writes use server-side apply with field manager `kubetorio`, label `app.kuber
 **Scope.** Inside an Application zone, Deploy turns drafts into a branch and pull request against the Application's source repo and path. Git provider behind an interface, one implementation first. Ghosts show "awaiting merge" with the PR link. Plain-YAML directory sources only; Helm and Kustomize sources are refused with a clear message. Commit author is the mapped identity.
 
 **Gate.**
-- Automated e2e with a local Git server: draft a Deployment, Deploy opens a PR containing the right manifests; merging it and syncing turns ghosts into entities. Nothing is applied directly.
-- Demo: place a workload in a GitOps zone, approve the PR, watch it appear.
+- Automated e2e with a local Git server: draft in a managed zone, Deploy opens a PR containing the right manifests; merging it and syncing turns ghosts into entities. Nothing is applied directly.
+- Demo: place a workload in a GitOps namespace, approve the PR, watch it appear.
 - Artifacts: v3.0.0, GitOps guide.
 
 ### V4: Terraform
@@ -684,11 +684,11 @@ Two runners. `pr`: the bridge opens a pull request changing the variable and you
 
 **Gate.**
 - Automated with a harness that needs no cloud (**VERIFY** choice: kwok fake nodes created through Terraform, or a `terraform_data` resource that shells out to add a k3d node): place a foundation, plan shows exactly one node to add. A plan that includes an unrelated change or any destroy is rejected. Nothing is applied in this milestone.
-- Demo: place a node foundation, read the plan in game.
+- Demo: place a foundation, read the plan in game.
 
 #### M15. Apply, scale-down, V4 release
 
-**Scope.** Apply the saved plan after approval. Approval rule is configurable, default two people: the requester cannot approve their own plan. Progress states: approved, applying, instance created, joined, Ready. Failure leaves the foundation in a halted state and never retries on its own. Scale-down: cordon and drain first (M7), then a plan that must show the removal of exactly that node's resource. Pools sized by a bare count cannot target a specific instance, so scale-down is supported only for pools keyed per node; others are refused with an explanation.
+**Scope.** Apply the saved plan after approval. Approval rule is configurable, default two people: the requester cannot approve their own plan. Progress states: approved, applying, instance created, joined, Ready. Failure leaves the foundation in a halted state with the error and never retries on its own. Scale-down: cordon and drain first (M7), then a plan that must show the removal of exactly that node's resource. Pools sized by a bare count cannot target a specific instance, so scale-down is supported only for pools keyed per node; others are refused with an explanation.
 
 **Gate.**
 - Automated: foundation to Ready node end to end in the harness. Self-approval refused. Apply failure halts cleanly. Scale-down removes the chosen node and only that node. Every step audited.
@@ -720,7 +720,7 @@ Two runners. `pr`: the bridge opens a pull request changing the variable and you
 3. Which cluster is the first real target after kind, and who else gets join access?
 4. Should pod logs ever be viewable, given that they reach every connected client?
 5. For V3: which Git provider first?
-6. For V4: which Terraform provider and node-join path do your clusters use, and are pools keyed per node or by count? This decides whether scale-down is supported.
+6. For V4: which Terraform provider and node-join path do your clusters use, and are pools keyed per node or by count? This decides whether scale-down is possible.
 7. Is a public mod portal listing acceptable, or must distribution stay private?
 
 ---
@@ -731,7 +731,7 @@ One search for an existing "Kubernetes rendered in Factorio" project found none.
 
 - Clusterio: links multiple Factorio servers with an external controller over RCON. The closest architectural reference for a bridge-plus-mod design.
 - factop (https://pkg.go.dev/github.com/mlctrez/factop): Go tooling that drives Factorio through RCON custom commands and documents the `player_index == nil` guard and `rcon.print` pattern used here.
-- graftorio2 (https://mods.factorio.com/mod/graftorio2-seiggy): the inverse direction, Factorio metrics out of the game.
+- graftorio2 (https://mods.factorio.com/mod/graftorio2-seiggy): the inverse direction, Factorio metrics out to Grafana.
 - kubedoom: kill pods by shooting them in Doom. Recalled, not re-checked for this spec.
 
 Documentation consulted:
