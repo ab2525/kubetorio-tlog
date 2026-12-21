@@ -1,0 +1,360 @@
+{
+  "context": "kind-e2e",
+  "namespace": "kubetorio-e2e",
+  "captured_by": "Steam Factorio 2.1.25 real client plus /kt-dump oracle",
+  "first_rollout": {
+    "before": {
+      "deployment": [
+        {
+          "key": "deployment/d2fbfea5-8e64-4240-81da-6c331ac5dabd",
+          "label": "Deployment/web desired=2 ready=2 updated=2",
+          "badges": [
+            "ready"
+          ],
+          "position": {
+            "x": 488,
+            "y": -56.5
+          }
+        }
+      ],
+      "pods": [
+        {
+          "key": "pod/6f796f23-6655-4d89-ae78-b582cce1329d",
+          "label": "Pod/web-59cb4d997b-jzk2b @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 497.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/f338428d-8df4-43ce-809b-a112909bcdc6",
+          "label": "Pod/web-59cb4d997b-hmd57 @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 493.5,
+            "y": -56.5
+          }
+        }
+      ]
+    },
+    "during": {
+      "deployment": [
+        {
+          "key": "deployment/d2fbfea5-8e64-4240-81da-6c331ac5dabd",
+          "label": "Deployment/web desired=2 ready=2 updated=1",
+          "badges": [],
+          "position": {
+            "x": 488,
+            "y": -56.5
+          }
+        }
+      ],
+      "pods": [
+        {
+          "key": "pod/51c2348d-8ed4-41d8-9815-6696a3b916c2",
+          "label": "Pod/web-65fd94f69f-rmpq8",
+          "badges": [
+            "pending",
+            "new-revision"
+          ],
+          "position": {
+            "x": 501.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/6f796f23-6655-4d89-ae78-b582cce1329d",
+          "label": "Pod/web-59cb4d997b-jzk2b @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 497.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/f338428d-8df4-43ce-809b-a112909bcdc6",
+          "label": "Pod/web-59cb4d997b-hmd57 @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 493.5,
+            "y": -56.5
+          }
+        }
+      ]
+    },
+    "after": {
+      "deployment": [
+        {
+          "key": "deployment/d2fbfea5-8e64-4240-81da-6c331ac5dabd",
+          "label": "Deployment/web desired=2 ready=2 updated=2",
+          "badges": [
+            "ready"
+          ],
+          "position": {
+            "x": 488,
+            "y": -56.5
+          }
+        }
+      ],
+      "pods": [
+        {
+          "key": "pod/51c2348d-8ed4-41d8-9815-6696a3b916c2",
+          "label": "Pod/web-65fd94f69f-rmpq8 @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 501.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/b8aa0927-6c76-4876-82e9-b326f9b5ae4b",
+          "label": "Pod/web-65fd94f69f-pds9q @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 505.5,
+            "y": -56.5
+          }
+        }
+      ]
+    }
+  },
+  "closeup_rollout": {
+    "before": {
+      "deployment": [
+        {
+          "key": "deployment/d2fbfea5-8e64-4240-81da-6c331ac5dabd",
+          "label": "Deployment/web desired=2 ready=2 updated=2",
+          "badges": [
+            "ready"
+          ],
+          "position": {
+            "x": 488,
+            "y": -56.5
+          }
+        }
+      ],
+      "pods": [
+        {
+          "key": "pod/51c2348d-8ed4-41d8-9815-6696a3b916c2",
+          "label": "Pod/web-65fd94f69f-rmpq8 @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 501.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/b8aa0927-6c76-4876-82e9-b326f9b5ae4b",
+          "label": "Pod/web-65fd94f69f-pds9q @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 505.5,
+            "y": -56.5
+          }
+        }
+      ]
+    },
+    "during": {
+      "deployment": [
+        {
+          "key": "deployment/d2fbfea5-8e64-4240-81da-6c331ac5dabd",
+          "label": "Deployment/web desired=2 ready=2 updated=1",
+          "badges": [],
+          "position": {
+            "x": 488,
+            "y": -56.5
+          }
+        }
+      ],
+      "pods": [
+        {
+          "key": "pod/51c2348d-8ed4-41d8-9815-6696a3b916c2",
+          "label": "Pod/web-65fd94f69f-rmpq8 @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 501.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/9c151a0e-032e-495d-889a-d797a345cc49",
+          "label": "Pod/web-59cb4d997b-plhlr @ kubetorio-m2-demo-worker",
+          "badges": [
+            "waiting",
+            "new-revision"
+          ],
+          "position": {
+            "x": 493.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/b8aa0927-6c76-4876-82e9-b326f9b5ae4b",
+          "label": "Pod/web-65fd94f69f-pds9q @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 505.5,
+            "y": -56.5
+          }
+        }
+      ]
+    },
+    "after": {
+      "deployment": [
+        {
+          "key": "deployment/d2fbfea5-8e64-4240-81da-6c331ac5dabd",
+          "label": "Deployment/web desired=2 ready=2 updated=2",
+          "badges": [
+            "ready"
+          ],
+          "position": {
+            "x": 488,
+            "y": -56.5
+          }
+        }
+      ],
+      "pods": [
+        {
+          "key": "pod/9c151a0e-032e-495d-889a-d797a345cc49",
+          "label": "Pod/web-59cb4d997b-plhlr @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 493.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/e77f30d7-c561-43b9-86b2-596d2ae34ec1",
+          "label": "Pod/web-59cb4d997b-mrthp @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 497.5,
+            "y": -56.5
+          }
+        }
+      ]
+    }
+  },
+  "video_rollout": {
+    "before": {
+      "deployment": [
+        {
+          "key": "deployment/d2fbfea5-8e64-4240-81da-6c331ac5dabd",
+          "label": "Deployment/web desired=2 ready=2 updated=2",
+          "badges": [
+            "ready"
+          ],
+          "position": {
+            "x": 488,
+            "y": -56.5
+          }
+        }
+      ],
+      "pods": [
+        {
+          "key": "pod/9c151a0e-032e-495d-889a-d797a345cc49",
+          "label": "Pod/web-59cb4d997b-plhlr @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 493.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/e77f30d7-c561-43b9-86b2-596d2ae34ec1",
+          "label": "Pod/web-59cb4d997b-mrthp @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 497.5,
+            "y": -56.5
+          }
+        }
+      ]
+    },
+    "trigger": {
+      "deployment": [
+        {
+          "key": "deployment/d2fbfea5-8e64-4240-81da-6c331ac5dabd",
+          "label": "Deployment/web desired=2 ready=2 updated=1",
+          "badges": [],
+          "position": {
+            "x": 488,
+            "y": -56.5
+          }
+        }
+      ],
+      "pods": [
+        {
+          "key": "pod/83408d56-f664-4787-9f10-91d951e113f3",
+          "label": "Pod/web-65fd94f69f-dvcl4 @ kubetorio-m2-demo-worker",
+          "badges": [
+            "waiting",
+            "new-revision"
+          ],
+          "position": {
+            "x": 501.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/9c151a0e-032e-495d-889a-d797a345cc49",
+          "label": "Pod/web-59cb4d997b-plhlr @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 493.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/e77f30d7-c561-43b9-86b2-596d2ae34ec1",
+          "label": "Pod/web-59cb4d997b-mrthp @ kubetorio-m2-demo-worker",
+          "badges": [],
+          "position": {
+            "x": 497.5,
+            "y": -56.5
+          }
+        }
+      ]
+    },
+    "after": {
+      "deployment": [
+        {
+          "key": "deployment/d2fbfea5-8e64-4240-81da-6c331ac5dabd",
+          "label": "Deployment/web desired=2 ready=2 updated=2",
+          "badges": [
+            "ready"
+          ],
+          "position": {
+            "x": 488,
+            "y": -56.5
+          }
+        }
+      ],
+      "pods": [
+        {
+          "key": "pod/83408d56-f664-4787-9f10-91d951e113f3",
+          "label": "Pod/web-65fd94f69f-dvcl4 @ kubetorio-m2-demo-worker",
+          "badges": [
+            "new-revision"
+          ],
+          "position": {
+            "x": 501.5,
+            "y": -56.5
+          }
+        },
+        {
+          "key": "pod/c0cda1d6-e2bd-4713-a56c-b0fed8f85cf5",
+          "label": "Pod/web-65fd94f69f-drm86 @ kubetorio-m2-demo-worker",
+          "badges": [
+            "new-revision"
+          ],
+          "position": {
+            "x": 497.5,
+            "y": -56.5
+          }
+        }
+      ]
+    }
+  }
+}
