@@ -1,0 +1,141 @@
+   0.002 2026-12-21 00:22:26; Factorio 2.1.25 (build 88022, linux64, headless, space-age)
+   0.005 Operating system: Linux
+   0.006 Program arguments: "/opt/factorio/bin/x64/factorio" "--start-server" "/opt/factorio/saves/kubetorio.zip" "--mod-directory" "/opt/factorio/mods" "--server-settings" "/tmp/kubetorio-server-settings.json" "--rcon-bind" "0.0.0.0:27015" "--rcon-password" <private> 
+   0.006 Config path: /opt/factorio/config/config.ini
+   0.007 Read data path: /opt/factorio/data
+   0.007 Write data path: /opt/factorio [2592/30336MB]
+   0.007 Binaries path: /opt/factorio/bin
+   0.051 System info: [CPU: VirtualApple @ 2.50GHz, 11 cores, RAM: 8997 MB]
+   0.051 Environment: DISPLAY=<unset> WAYLAND_DISPLAY=<unset> DESKTOP_SESSION=<unset> XDG_SESSION_DESKTOP=<unset> XDG_CURRENT_DESKTOP=<unset> SDL_VIDEO_DRIVER=<unset> SDL_ENABLE_STEAM_SCREEN_KEYBOARD=<unset> SteamDeck=<unset> __GL_FSAA_MODE=<unset> __GL_LOG_MAX_ANISO=<unset> __GL_SYNC_TO_VBLANK=<unset> __GL_SORT_FBCONFIGS=<unset> __GL_YIELD=<unset>
+   0.075 Running in headless mode
+   0.076 Audio is disabled
+   0.233 Info ModManager.cpp:455: FeatureFlag: 
+   0.267 Loading mod settings kubetorio 0.0.1 (settings.lua)
+   0.289 Loading mod core 0.0.0 (data.lua)
+   0.407 Loading mod base 2.1.25 (data.lua)
+   0.775 Loading mod kubetorio 0.0.1 (data.lua)
+   0.799 Loading mod base 2.1.25 (data-updates.lua)
+   0.857 Checksum for core: 3872468720
+   0.857 Checksum of base: 139038227
+   0.857 Checksum of kubetorio: 4270041021
+   1.600 Prototype list checksum: 601726545
+   1.680 Info PlayerData.cpp:582: Local player-data.json unavailable
+   1.704 Factorio initialised
+   1.709 Info ServerSynchronizer.cpp:22: nextHeartbeatSequenceNumber(0) initialized Synchronizer nextTickClosureTick(0).
+   1.709 Info ServerMultiplayerManager.cpp:809: updateTick(18446744073709551615) changing state from(Ready) to(PreparedToHostGame)
+   1.709 Info ServerMultiplayerManager.cpp:809: updateTick(18446744073709551615) changing state from(PreparedToHostGame) to(CreatingGame)
+   1.711 Loading map /opt/factorio/saves/kubetorio.zip: 870521 bytes.
+   1.737 Loading level.dat: 1930988 bytes.
+   1.738 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.876 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.880 Loading script.dat: 23145 bytes.
+   1.889 Checksum for script __level__/control.lua: 3368906707
+   1.897 Checksum for script __kubetorio__/control.lua: 1474515179
+   1.908 Info UDPSocket.cpp:38: Opening socket at (IP ADDR:({0.0.0.0:34197}))
+   1.909 Info UDPSocket.cpp:102: Socket bound to (IP ADDR:({0.0.0.0:34197}))
+   1.910 Info UDPSocket.cpp:102: Socket bound to (IP ADDR:({[::]:34197}))
+   1.911 Hosting game at IP ADDR:({0.0.0.0:34197})
+   1.911 Info ServerMultiplayerManager.cpp:809: updateTick(10418) changing state from(CreatingGame) to(InGame)
+   1.914 Error InterruptibleStdioStream.cpp:72: Got EOF on stdin; closing
+   1.915 Info RemoteCommandProcessor.cpp:119: Starting RCON interface at IP ADDR:({0.0.0.0:27015})
+   1.916 Info CommandLineMultiplayer.cpp:309: Maximum segment size = 100; minimum segment size = 25; maximum-segment-size peer count = 10; minimum-segment-size peer count = 20
+   2.008 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({127.0.0.1:34418})
+  43.310 ConnectionRequestReplyConfirm (type(ConnectionRequestReplyConfirm) ) from(IP ADDR:({192.168.107.1:54717}))
+  43.313 Refusing connection for address (IP ADDR:({192.168.107.1:54717})), username (ab2525). PasswordMissing
+  70.345 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:50976})
+2026-12-21 00:23:36 [COMMAND] <server> (command): rcon.print(#game.connected_players)
+ 124.821 ConnectionRequestReplyConfirm (type(ConnectionRequestReplyConfirm) ) from(IP ADDR:({192.168.107.1:49923}))
+ 125.023 Info ServerRouter.cpp:469: Replying to connectionRequest for address(IP ADDR:({192.168.107.1:49923})).
+ 125.192 Info ServerSynchronizer.cpp:594: nextHeartbeatSequenceNumber(5647) adding peer(1)
+ 125.619 Info ServerMultiplayerManager.cpp:809: updateTick(16927) changing state from(InGame) to(InGameSavingMap)
+ 125.620 ConnectionRequestReplyConfirm (type(ConnectionRequestReplyConfirm) ) from(IP ADDR:({192.168.107.1:49923}))
+ 125.621 Info ServerRouter.cpp:469: Replying to connectionRequest for address(IP ADDR:({192.168.107.1:49923})).
+ 125.668 Info ServerMultiplayerManager.cpp:977: updateTick(16927) received stateChanged peerID(1) oldState(Ready) newState(ConnectedWaitingForMap)
+ 126.090 Info ServerMultiplayerManager.cpp:1038: UpdateTick(16927) Serving map(/opt/factorio/temp/mp-save-0.zip) for peer(1) size(870227) auxiliary(176) crc(3925287068)
+ 126.093 Info ServerMultiplayerManager.cpp:809: updateTick(16927) changing state from(InGameSavingMap) to(InGame)
+ 126.170 Info ServerMultiplayerManager.cpp:977: updateTick(16930) received stateChanged peerID(1) oldState(ConnectedWaitingForMap) newState(ConnectedDownloadingMap)
+ 127.401 Info ServerMultiplayerManager.cpp:977: updateTick(17000) received stateChanged peerID(1) oldState(ConnectedDownloadingMap) newState(ConnectedLoadingMap)
+ 127.697 Info ServerMultiplayerManager.cpp:977: updateTick(17014) received stateChanged peerID(1) oldState(ConnectedLoadingMap) newState(TryingToCatchUp)
+ 127.975 Info ServerMultiplayerManager.cpp:977: updateTick(17030) received stateChanged peerID(1) oldState(TryingToCatchUp) newState(WaitingForCommandToStartSendingTickClosures)
+ 128.057 Info InputActionHandler.cpp:5098: UpdateTick (17030) processed PlayerJoinGame peerID(1) playerIndex(0) mode(create) 
+ 128.189 Info ServerMultiplayerManager.cpp:977: updateTick(17033) received stateChanged peerID(1) oldState(WaitingForCommandToStartSendingTickClosures) newState(InGame)
+2026-12-21 00:24:34 [JOIN] ab2525 joined the game
+ 147.426 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:60914})
+2026-12-21 00:24:53 [COMMAND] <server> (command): rcon.print(#game.connected_players)
+ 155.241 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:34312})
+2026-12-21 00:25:01 [COMMAND] <server> (command): local p=game.connected_players[1]; if p.controller_type==defines.controllers.cutscene then p.exit_cutscene() end; if not p.character then p.create_character() end; p.teleport({x=510,y=-35}, "kt:kind-e2e")
+ 155.892 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:34326})
+2026-12-21 00:25:02 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-before-overview.png",resolution={x=2560,y=1440},zoom=0.65,position={x=512,y=-32},show_gui=true,show_entity_info=true,anti_alias=true}
+ 189.521 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:45822})
+ 189.980 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:45838})
+2026-12-21 00:25:36 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-rollout-before.png",resolution={x=2560,y=1440},zoom=1.5,position={x=500,y=-56.5},show_gui=true,show_entity_info=true,anti_alias=true}
+ 190.628 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:45840})
+2026-12-21 00:25:36 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-before-overview.png",resolution={x=2560,y=1440},zoom=0.65,position={x=512,y=-32},show_gui=true,show_entity_info=true,anti_alias=true}
+ 192.264 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:45848})
+ 192.793 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:45856})
+ 193.728 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:58874})
+2026-12-21 00:25:40 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-rollout-during.png",resolution={x=2560,y=1440},zoom=1.5,position={x=500,y=-56.5},show_gui=true,show_entity_info=true,anti_alias=true}
+ 195.533 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:58886})
+2026-12-21 00:25:41 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-during-overview.png",resolution={x=2560,y=1440},zoom=0.65,position={x=512,y=-32},show_gui=true,show_entity_info=true,anti_alias=true}
+ 265.943 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:51760})
+ 266.409 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:51766})
+2026-12-21 00:26:52 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-rollout-after.png",resolution={x=2560,y=1440},zoom=1.5,position={x=500,y=-56.5},show_gui=true,show_entity_info=true,anti_alias=true}
+ 267.583 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:51774})
+2026-12-21 00:26:53 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-after-overview.png",resolution={x=2560,y=1440},zoom=0.65,position={x=512,y=-32},show_gui=true,show_entity_info=true,anti_alias=true}
+ 443.266 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:36188})
+2026-12-21 00:29:49 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-nameplate-close.png",resolution={x=2560,y=1440},zoom=3,position={x=512,y=-64.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 468.455 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:41064})
+2026-12-21 00:30:14 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-rollout-close-before.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 469.112 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:41078})
+ 470.001 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:41082})
+ 470.516 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:41086})
+ 470.723 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:41098})
+2026-12-21 00:30:16 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-rollout-close-during.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 538.142 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:54108})
+ 538.970 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:54110})
+ 539.254 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:54116})
+2026-12-21 00:31:25 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-rollout-close-after.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 556.613 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:54390})
+ 557.809 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:54396})
+ 558.417 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:54406})
+ 558.732 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:54422})
+2026-12-21 00:31:44 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-001.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 560.170 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:54434})
+2026-12-21 00:31:46 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-002.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 561.435 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:54436})
+2026-12-21 00:31:47 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-003.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 563.170 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:54444})
+2026-12-21 00:31:49 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-004.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 564.923 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:33402})
+2026-12-21 00:31:51 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-005.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 566.341 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:33406})
+2026-12-21 00:31:52 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-006.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 567.711 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:33414})
+2026-12-21 00:31:53 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-007.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 569.316 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:33422})
+2026-12-21 00:31:55 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-008.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 570.577 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:33432})
+2026-12-21 00:31:56 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-009.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 572.004 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:33434})
+2026-12-21 00:31:58 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-010.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 574.246 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:56076})
+2026-12-21 00:32:00 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-011.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 575.551 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:56088})
+2026-12-21 00:32:01 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-012.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 576.884 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:56094})
+2026-12-21 00:32:03 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-013.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 578.397 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:56108})
+2026-12-21 00:32:04 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-014.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 579.818 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:56124})
+2026-12-21 00:32:06 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-015.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 581.120 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:56126})
+2026-12-21 00:32:07 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-016.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 582.371 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:56142})
+2026-12-21 00:32:08 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-017.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 584.119 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:57832})
+2026-12-21 00:32:10 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-018.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 585.543 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:57836})
+2026-12-21 00:32:11 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-019.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 586.973 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:57842})
+2026-12-21 00:32:13 [COMMAND] <server> (command): local p=game.connected_players[1]; game.take_screenshot{player=p,by_player=p,path="m2-frame-020.png",resolution={x=2560,y=1440},zoom=3,position={x=502,y=-56.5},show_gui=false,show_entity_info=false,anti_alias=true}
+ 622.627 Info RemoteCommandProcessor.cpp:236: New RCON connection from IP ADDR:({192.168.107.1:40908})
