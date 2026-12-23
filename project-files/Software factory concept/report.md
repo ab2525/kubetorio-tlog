@@ -1,6 +1,6 @@
-# A software factory you can walk around
+# Tomradery: a software factory you can walk around
 
-Concept report, 2026-12-23. Working name: jCafe (undecided).
+Concept report, 2026-12-23. HI + AI: human intelligence and artificial intelligence, working the same floor.
 
 ![The mock floor: a software factory on top, a counting house below, joined by one belt](screenshots/overview.jpg)
 
@@ -8,7 +8,7 @@ Concept report, 2026-12-23. Working name: jCafe (undecided).
 
 - **The idea holds up.** Tomrade becomes the engine of a software factory. Factorio, a TUI and a web UI are different windows onto it.
 - **Two buildings, one loop.** The software factory builds and improves the system. The counting house handles high-volume cases. Repeated failures in the second become work for the first, and what the first ships changes how the second behaves.
-- **Every department escalates the same way:** small model, stronger model, frontier model, person.
+- **Every department escalates the same way:** small model, stronger model, frontier model, then the Tomrade on duty: a person.
 - **The first step is small.** Tomrade already hands a ticket from one agent to another on the same branch, but only when the first hits a usage limit. Doing the same when an agent is *stuck* is the first rung of the ladder.
 - **Two things to settle early:** log entries don't say *which* human acted, and customer data must stay out of the ticket log.
 
@@ -38,11 +38,11 @@ Yegge presents the two systems side by side. Joining them into one loop is our a
 
 Cases enter on the left. Many cheap machines handle most of them, and what they can't resolve moves right to fewer, stronger ones. The belt gets emptier at each step. If it doesn't, the cheap tier isn't doing its job, and you can see that without a chart.
 
-### The principal
+### The Tomrade on duty
 
 ![A person at the decision desk, with the exception queue on the belt below](screenshots/principal-desk.jpg)
 
-The end of the line is a person with a short queue. This is the scarcest capacity in the building, and everything upstream exists to protect it.
+The end of the line is a person with a short queue: the Tomrade on duty. (The screenshots were taken before the name, so the sign says "The Principal".) This is the scarcest capacity in the building, and everything upstream exists to protect it.
 
 ### Front door and policy
 
@@ -91,7 +91,7 @@ No window owns any state. If Factorio is off, the factory keeps running.
 
 ## The escalation ladder
 
-The proposal is recursive: each group of agents escalates to a more capable one, and the last step is a human principal. These rules should keep it honest.
+The proposal is recursive: each group of agents escalates to a more capable one, and the last step is a person, the Tomrade on duty. These rules should keep it honest.
 
 **1. Intelligence and authority are separate.** A stronger model may understand a case better, but that doesn't entitle it to spend more money. Climbing the ladder buys judgement. Permission comes only from policy.
 
@@ -111,7 +111,7 @@ The proposal is recursive: each group of agents escalates to a more capable one,
 
 **6. Bound it.** A maximum number of rungs, a budget per case, and no going back down and up again.
 
-**7. Bring the principal decisions, not cases.** One question, the options, a recommendation, and what happens if they don't answer. Measure how many arrive each day. If that number grows, the factory is getting worse.
+**7. Bring the Tomrade on duty decisions, not cases.** One question, the options, a recommendation, and what happens if they don't answer. Measure how many arrive each day. If that number grows, the factory is getting worse.
 
 The same shape fits both buildings: clerk to specialist to person, or implementer to stronger implementer to maintainer.
 
@@ -175,25 +175,39 @@ So the case engine holds the data. Tickets and belts carry case IDs, counts and 
 | 1 | Ladder in auto runs: a stuck ticket goes to a stronger agent once, then to a person | Tickets get finished that would otherwise have waited for you |
 | 2 | Read-only floor view as a Tomrade plugin, using real tickets | You open it without being reminded |
 | 3 | The same live data in Factorio, with moving belts | You spot a jam there first |
-| 4 | Real human identity, then a shared factory for two people | Both trust the record of who approved what |
-| 5 | Counting house: one kind of case, in shadow only | It matches human-graded answers well enough to assist |
+| 4 | Real human identity in the log | Every approval names the person who gave it |
+| 5 | A shared factory for two people, each with their own Tomrade | Two factories never pick up the same ticket |
+| 6 | Counting house: contact reasons from call transcripts, in shadow only | It matches human-graded answers well enough to assist |
 
-Steps 1 and 2 don't depend on each other. Step 5 needs a real stream of cases and a few hundred graded examples, so collecting those can start early.
+Steps 1 and 2 don't depend on each other. Step 6 needs a real stream of cases and a few hundred graded examples, so collecting those can start early.
 
 ## Risks
 
 - **A pretty screensaver.** The main one. Steps 2 and 3 have tests for it.
 - **Expensive ladders.** If most work climbs, it costs more than starting with the strong model. Track the share resolved at each rung.
-- **A tired principal.** Too many decisions and the person starts approving everything.
+- **A tired Tomrade on duty.** Too many decisions and the person starts approving everything.
 - **Scope.** This could swallow Kubetorio. Keep the factory a separate project and let Kubetorio ship its V1.
 
-## Open questions
+## Decisions
 
-1. What is it called? Mind Intelligence - MI (HI+AI)
-2. Does the factory live inside Tomrade as plugins, or as a product on top of it? Live inside tomrade as plugins as much as possible and a separate durable workflow engine for clerks, and a bridge plugin for that.
-3. Does each employee run their own Tomrade and join a shared factory? The local-first design suggests so. Yes
-4. Who is the principal when there's more than one: by department, by kind of decision, or on call? all three, there is always a designated owner at any given moment, but it can change on a rotation even
-5. Which kind of case goes first in the counting house? maybe transcription? unknown so far.
+Made by the project owner on 2026-12-23.
+
+1. **Name:** Tomradery, with HI + AI as the tagline.
+2. **Where it lives:** inside Tomrade, as plugins as far as possible. The clerks run on a separate durable workflow engine, connected by a bridge plugin.
+3. **Who runs what:** each person has their own Tomrade and joins a shared factory.
+4. **Who decides:** owners can be set by department, by kind of decision and by on-call rotation. There is always one designated owner at any moment: the Tomrade on duty.
+5. **First counting-house case:** open. Transcription was suggested.
+
+### Proposed details, not decided yet
+
+- **The bridge stays narrow.** Failure patterns go up to Tomrade as case IDs, counts and reason codes. Approved policy versions come down.
+- **Policy rows live in Tomrade**, so a change to what a clerk may do is reviewed like code.
+- **Finding the Tomrade on duty:** the kind of decision picks the owner first, then the department, and the rotation says who that is now. No answer goes to a deputy. Nothing approves itself.
+- **Transcription is the first step, and "why did this customer call?" the first case.** Transcription makes no decision that could be scored or escalated. The contact reason can be graded by people, writes to no customer system, and gives the Bezos chart straight away. The transcriber handles personal data, so it sits on the protected side of the PII gateway.
+
+### Still to find out
+
+- Whether two people's factories can pick up the same ticket before git sync catches up.
 
 ## How the mock was made
 
