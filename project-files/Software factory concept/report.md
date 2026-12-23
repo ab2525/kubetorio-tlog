@@ -189,11 +189,11 @@ Steps 1 and 2 don't depend on each other. Step 5 needs a real stream of cases an
 
 ## Open questions
 
-1. What is it called?
-2. Does the factory live inside Tomrade as plugins, or as a product on top of it?
-3. Does each employee run their own Tomrade and join a shared factory? The local-first design suggests so.
-4. Who is the principal when there's more than one: by department, by kind of decision, or on call?
-5. Which kind of case goes first in the counting house?
+1. What is it called? Mind Intelligence - MI (HI+AI)
+2. Does the factory live inside Tomrade as plugins, or as a product on top of it? Live inside tomrade as plugins as much as possible and a separate durable workflow engine for clerks, and a bridge plugin for that.
+3. Does each employee run their own Tomrade and join a shared factory? The local-first design suggests so. Yes
+4. Who is the principal when there's more than one: by department, by kind of decision, or on call? all three, there is always a designated owner at any given moment, but it can change on a rotation even
+5. Which kind of case goes first in the counting house? maybe transcription? unknown so far.
 
 ## How the mock was made
 
