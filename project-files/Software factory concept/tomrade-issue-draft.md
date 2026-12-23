@@ -1,4 +1,4 @@
-# Draft issue for haoyuant/tomrade (not posted)
+# Posted to haoyuant/tomrade: https://github.com/haoyuant/tomrade/issues/918
 
 Title: **Auto runs: when an agent is stuck, hand the ticket to a stronger agent once before asking the person**
 
@@ -6,7 +6,7 @@ Title: **Auto runs: when an agent is stuck, hand the ticket to a stronger agent 
 
 I leave auto runs going unattended. When an agent stalls or fails on a ticket, the ticket waits for me, even when a stronger agent could probably have finished it. Everything that depends on it waits too.
 
-Auto runs already know how to hand a ticket over. When an agent hits a usage limit or runs out of balance, the next one takes over on the same branch, in the same worktree, with the last note (`takeOverLine` in `packages/night-shift/src/rules.ts`). A ticket that is stuck for any other reason goes to `failed` or `needs-you`.
+Auto runs already know how to hand a ticket over. When an agent hits a usage limit or runs out of balance, the next one takes over on the same branch, in the same worktree, with the last note (`takeOverLine` in `packages/night-shift/src/rules.ts`). A ticket that stalls, or whose session errors or ends early, goes to `needs-you` or `failed` instead. One whose checks fail stays delivered but isn't merged.
 
 ### What would help
 
