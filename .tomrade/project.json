@@ -18,8 +18,8 @@
   ],
   "logWindowDays": 30,
   "snapshot": {
-    "digest": "61aac2db31cf98d4124c19d74ae89691ba4e29dd1569e640f1880a430974ab89",
-    "at": 1798671501366,
+    "digest": "003a1072162c28e56a6446ab4a2253de90a3041252fc521e149f700bd32cce06",
+    "at": 1798758269628,
     "checkpoint": {
       "2fd522cb7e74": 433
     }
